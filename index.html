@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Get an Instructional Design Internship</title>
+<style>
+:root{--bg:#f4f0e8;--paper:#fdfbf7;--ink:#2b2f2c;--muted:#5a6159;--acc:#4d6b57;--acc-d:#3b5444;--tint:#e8eee5;--soft:#ece7da;--line:#d9d2c0;--sand:#d9ccab;--ok:#2e6a45;--okbg:#e5efe4;--bad:#9b3a30;--badbg:#f5e4df;--scene:#2a3530;--scene2:#36443d;--scenetx:#f3efe6;--ring:#1f4e79}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:18px}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--ring);border-radius:6px}
+.skipl{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;z-index:99;border-radius:8px}
+.skipl:focus{left:8px}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);color:var(--ink);display:flex;align-items:center;gap:18px;padding:12px 28px;border-bottom:1px solid var(--line)}
+.top h1{font-size:16px;margin:0;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{flex:1;height:8px;background:#e0dacb;border-radius:6px;overflow:hidden;min-width:40px;max-width:260px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.pct{font-size:14px;color:var(--muted);min-width:38px;text-align:right}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 26px;cursor:pointer;font-weight:600;letter-spacing:.2px}
+.btn:hover{background:var(--acc-d)}
+.btn:disabled{background:#6b736a;color:#fff;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--acc-d);border:2px solid var(--acc)}
+.btn.ghost:hover{background:var(--tint)}
+.btn.small{padding:8px 16px;font-size:15px}
+.top .btn{padding:7px 16px;font-size:14px}
+main{max-width:780px;margin:0 auto;padding:44px 20px 110px;outline:none}
+.crumb{color:var(--muted);font-size:13px;letter-spacing:.8px;text-transform:uppercase;margin:0 0 10px}
+h2.st{color:var(--ink);margin:0 0 22px;font-size:36px;line-height:1.2;font-weight:700;outline:none}
+.align{background:var(--tint);border-left:4px solid var(--acc);color:var(--ink);border-radius:8px;padding:14px 20px;margin:0 0 28px;font-size:16px;line-height:1.6}
+.align .chip{display:inline-block;background:var(--acc);color:#fff;font-weight:700;font-size:12px;border-radius:10px;padding:1px 10px;margin-right:10px}
+.align div{margin:4px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:36px 40px;margin:0 0 28px}
+.card h3{margin:32px 0 12px;font-size:23px;line-height:1.3}
+.card h3:first-child{margin-top:0}
+.card p{margin:0 0 1em}
+.muted{color:var(--muted);font-size:16px}
+.navrow{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:36px;flex-wrap:wrap}
+.navrow .btn:not(.ghost){padding:14px 40px}
+.navhint{color:var(--muted);font-size:15px;flex:1;text-align:right}
+.linkbtn{background:none;border:0;color:var(--acc-d);text-decoration:underline;cursor:pointer;text-align:left;padding:3px 0;font-size:inherit;line-height:1.5}
+.tchip{display:inline-block;background:var(--tint);color:var(--acc-d);font-size:12px;font-weight:700;border-radius:10px;padding:0 9px;margin-right:8px}
+/* scene */
+.scene{border-radius:14px;overflow:hidden;margin-bottom:12px;border:1px solid #1f2925}
+.stage{position:relative;height:260px;display:flex;justify-content:center;align-items:flex-end;gap:30px;overflow:hidden}
+.bg-office{background:linear-gradient(#dfe7e4 0 62%,#b9a98f 62%)}
+.bg-office:before{content:"";position:absolute;left:8%;top:26px;width:90px;height:70px;background:#f0f5f3;border:6px solid #a9b9b5;border-radius:4px}
+.bg-cafe{background:linear-gradient(#eadfca 0 62%,#8e7458 62%)}
+.bg-cafe:before{content:"";position:absolute;right:9%;top:30px;width:84px;height:64px;background:#f6eedc;border:6px solid #b39a78;border-radius:50% 50% 4px 4px}
+.bg-call{background:linear-gradient(#d8e2da 0 62%,#7d9484 62%)}
+.bg-call:before{content:"";position:absolute;left:9%;top:28px;width:110px;height:66px;background:#34443d;border:6px solid #6c7f74;border-radius:6px}
+.bg-hall{background:linear-gradient(#e3dfe8 0 62%,#8c8499 62%)}
+.bg-hall:before{content:"";position:absolute;right:8%;top:24px;width:70px;height:90px;background:#f1eef5;border:6px solid #aaa3b8;border-radius:36px 36px 4px 4px}
+.char{width:120px;text-align:center;transition:opacity .25s,transform .25s;position:relative}
+.char .av svg{width:112px;height:auto;display:block;margin:0 auto}
+.char .cn{font-size:12px;font-weight:700;background:rgba(42,53,48,.9);color:#fff;border-radius:10px;padding:1px 10px;display:inline-block;position:relative;top:-4px}
+.char.dim{opacity:.6;transform:scale(.93)}
+.char.on{transform:scale(1.04)}
+.dlg{background:var(--scene);color:var(--scenetx);padding:24px 30px 28px;min-height:170px;border-top:3px solid var(--sand)}
+.dlg .tag{display:inline-block;font-weight:700;font-size:14px;background:var(--sand);color:#2b2f2c;border-radius:8px;padding:1px 12px;margin-bottom:12px}
+.dlg .txt{font-size:19px;line-height:1.7}
+.dlg .txt b{color:#f1dfae}
+.dlg .acts{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.dlg .btn{background:#d9ccab;color:#2b2f2c}
+.dlg .btn:hover{background:#e6dcc0}
+.dlg input[type=text]{padding:11px 14px;border-radius:8px;border:2px solid #8fa397;background:var(--scene2);color:#fff;min-width:220px}
+.opt{display:block;width:100%;text-align:left;background:var(--scene2);border:2px solid #8fa397;color:#fff;border-radius:10px;padding:13px 18px;margin:12px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--sand)}
+.opt:disabled{color:#fff}
+.opt.good{border-color:#8fc6a0;background:#2b4535}
+.opt.weak{border-color:#d6968c;background:#4a3430}
+.fbk{margin-top:18px;padding:14px 18px;border-radius:10px;background:var(--scene2);border-left:4px solid var(--sand)}
+.fbk .lab{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#d3dcd5;margin-bottom:4px}
+.panel{background:var(--paper);border-left:6px solid var(--acc);padding:20px 26px;font-size:16px;color:var(--ink)}
+.panel .part{padding:8px 0;border-bottom:1px dashed var(--line);animation:fi .4s}
+.panel .part small{display:block;color:var(--acc-d);font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.6px}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.skip{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:15px;margin:10px 0 0;padding:4px 0}
+details.tr{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:16px 0}
+details.tr p{margin:.5em 0;font-size:16px}
+details.tr ul{margin:.2em 0 .8em;font-size:15px;color:var(--muted)}
+/* guides */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 16px}
+.tab{border:2px solid var(--acc);background:var(--paper);color:var(--acc-d);border-radius:22px;padding:6px 18px;cursor:pointer;font-weight:600;font-size:16px}
+.tab.on{background:var(--acc);color:#fff}
+.tabbody{background:var(--soft);border-radius:10px;padding:20px 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin:16px 0}
+.flip{min-height:130px;border-radius:12px;border:2px solid var(--acc);background:var(--paper);padding:18px;text-align:left;cursor:pointer;font-size:16px;line-height:1.55}
+.flip .f{font-weight:700;color:var(--acc-d);font-size:17px}
+.flip .hint{font-size:13px;color:var(--muted);margin-top:8px}
+.flip.open{background:var(--acc-d);color:#fff}
+.flip.open .f{color:#f1dfae}
+.flip.open .hint{color:#e6efe8}
+details{background:var(--soft);border-radius:10px;padding:12px 18px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+details>div{margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:14px 0;line-height:1.55}
+th,td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+ol.steps{padding-left:24px}
+ol.steps li{margin:10px 0}
+.chk label{display:flex;gap:14px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.chk input{margin-top:7px;width:20px;height:20px;accent-color:var(--acc)}
+.q{margin:26px 0 10px;font-weight:600;line-height:1.55}
+.choice{display:block;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:13px 18px;margin:10px 0;cursor:pointer;line-height:1.55}
+.choice:hover:not(:disabled){border-color:var(--acc)}
+.choice.sel{border-color:var(--acc);background:var(--tint)}
+.choice.right{border-color:var(--ok);background:var(--okbg)}
+.choice.wrong{border-color:var(--bad);background:var(--badbg)}
+.choice:disabled{color:var(--ink)}
+.res{margin-top:20px;padding:16px 20px;border-radius:10px;font-weight:600}
+.res.pass{background:var(--okbg);color:var(--ok)}
+.res.fail{background:var(--badbg);color:var(--bad)}
+.why{margin:12px 0 22px;padding:12px 16px;background:var(--soft);border-radius:8px;font-size:16px}
+.why.good{border-left:4px solid var(--ok)}
+.why.bad{border-left:4px solid var(--bad)}
+select{padding:9px 10px;border-radius:8px;border:2px solid #8d8975;background:var(--paper);max-width:100%}
+select.right{border-color:var(--ok);background:var(--okbg)}
+select.wrong{border-color:var(--bad);background:var(--badbg)}
+.mrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0;padding:14px 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.mrow .l{flex:1 1 300px}
+.sent{line-height:2.6;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+textarea,.card input[type=text]{width:100%;padding:11px 14px;border-radius:8px;border:2px solid #8d8975;background:var(--paper)}
+textarea{min-height:96px;resize:vertical}
+.job{white-space:pre-wrap;background:var(--paper);border:2px dashed var(--acc);border-radius:12px;padding:20px 24px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.7}
+.out{background:var(--paper);border:2px solid var(--acc);border-radius:10px;padding:14px 18px;margin:14px 0}
+.badge{display:inline-block;border-radius:12px;padding:1px 12px;font-size:13px;font-weight:700}
+.badge.p{background:var(--okbg);color:var(--ok)}
+.badge.n{background:var(--badbg);color:var(--bad)}
+.badge.o{background:#e6e2d6;color:#444}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(400px,92vw);background:var(--paper);z-index:40;transform:translateX(105%);visibility:hidden;transition:transform .25s,visibility .25s;overflow:auto;padding:22px;box-shadow:-8px 0 30px rgba(0,0,0,.25);border-left:1px solid var(--line)}
+.drawer.open{transform:none;visibility:visible}
+.drawer h2{margin:14px 0 0;font-size:22px}
+.drawer h3{margin:20px 0 6px;color:var(--acc-d);font-size:15px;line-height:1.4}
+.drawer button.it{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1.45}
+.drawer button.it:hover{background:var(--soft)}
+.drawer button.it.cur{background:var(--tint);font-weight:700}
+.cert{border:8px double var(--acc);background:var(--paper);text-align:center;padding:36px 24px;border-radius:6px}
+.cert h4{margin:0 0 8px;font-size:30px;color:var(--acc-d)}
+.cert .nm{font-size:30px;font-weight:700;margin:12px 0;border-bottom:2px solid var(--sand);display:inline-block;padding:0 24px}
+@media (max-width:600px){body{font-size:17px}.stage{height:215px;gap:8px}.char{width:96px}.char .av svg{width:92px}.card{padding:22px 18px}main{padding:28px 14px 90px}h2.st{font-size:28px}.top{gap:10px;padding:10px 14px}.top h1{font-size:13px}.dlg{padding:20px 18px 24px}.tabbody{padding:16px}.navhint{flex:1 1 100%;order:3;text-align:left}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{body{background:#fff}body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+<a class="skipl" href="#main">Skip to main content</a>
+<header class="top"><h1>How to Get an Instructional Design Internship</h1><div class="bar" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barfill"></i></div><span class="pct" id="pct">0%</span><button class="btn ghost" id="menubtn" aria-expanded="false" aria-controls="drawer">Contents</button></header>
+<nav class="drawer" id="drawer" aria-label="Contents"></nav>
+<main id="main" tabindex="-1"></main>
+<noscript><main><div class="card">This module needs JavaScript to run.</div></main></noscript>
+<script>
+const OBJ={
+'1.1':'Compare internship roles across sectors (corporate L&D, higher education, K-12, healthcare, technology).',
+'1.2':'Choose one or two target sectors that fit your background, goals, and constraints.',
+'2.1':'Map prior work and coursework to eight core instructional design competencies.',
+'2.2':'Rewrite a plain description of an activity in professional language that is honest and specific.',
+'3.1':'Write resume bullets that state an action and a measurable result.',
+'3.2':'Select and present portfolio pieces that show process as well as product.',
+'4.1':'Identify search channels for internships and when to use each.',
+'4.2':'Draft a concise outreach message to a professional contact.',
+'5.1':'Describe a project using a process framework (ADDIE or SAM) and workplace vocabulary.',
+'5.2':'Respond to common interview questions with a structured answer (STAR).'};
+const CHAPTERS=[];
+CHAPTERS.push({id:'c0',title:'Welcome',time:3,steps:[
+{id:'s0',type:'scene',title:'Meet Coach Rowan',bg:'office',cast:['rowan','you'],lines:[
+ {w:'rowan',t:`Welcome. I'm Coach Rowan. I have hired and mentored instructional design interns for years, and I will walk you through the whole search.`},
+ {w:'rowan',t:`First, what should I call you?`,ask:1},
+ {w:'rowan',t:`Nice to meet you, {name}. You are an early MSIDT student, and you want an instructional design internship. This module takes about 75 minutes.`},
+ {w:'rowan',t:`There are five chapters. Each one opens with an overview, then gives you a scene, a hands-on guide, and a scored check for each objective. You can retry any check, and your best score is saved on this device.`},
+ {w:'rowan',t:`By the end you will be able to **compare internship roles across sectors**, **translate your experience into design competencies**, **write strong resume bullets**, **find and approach opportunities**, and **describe your work in interviews**.`},
+ {w:'rowan',t:`Next you will see your learning path. It shows every objective and the materials and check that go with it.`}
+]},
+{id:'p0',type:'path',title:'Your Learning Path',goal:`This module has ten learning objectives, two in each chapter. For every objective you get instructional materials to learn and practice with, then a scored check that measures that same objective. Use this page to see how the pieces fit, and select any check to jump to it.`}
+]});
+
+CHAPTERS.push({id:'c1',title:'Chapter 1: The Instructional Design Internship Landscape',time:13,steps:[
+{id:'o1',type:'overview',title:'Chapter 1 at a Glance',goal:`In this chapter you learn how internships differ across five sectors, then pick the sectors that fit you best.`},
+{id:'s1a',type:'scene',obj:['1.1'],title:'Where Instructional Designers Work',bg:'office',cast:['rowan','you'],lines:[
+ {w:'rowan',t:`Instructional designers work almost everywhere people learn. The job title changes, but the core work stays the same: find out what people need to learn, then design something that helps them learn it.`},
+ {w:'rowan',t:`When you compare roles, use four lenses. **Learner:** who are you designing for? **Goal:** what must change after the training? **Partners:** who do you work with? **Tools:** what do you build with?`},
+ {w:'rowan',t:`Try one. Which lens tells you whether you will mostly work with subject matter experts or with faculty?`,pick:[
+  {t:`Learner`,ok:0,fb:{w:'rowan',t:`The learner lens tells you who is taking the course. It does not tell you who you work with day to day.`}},
+  {t:`Partners`,ok:1,fb:{w:'rowan',t:`Yes. Partners shows who reviews your work: experts and managers in business, faculty in universities, teachers in schools.`}},
+  {t:`Tools`,ok:0,fb:{w:'rowan',t:`Tools matter, but the same tool can appear in any sector. Partners is the lens that separates them.`}}]},
+ {w:'rowan',t:`Here are the five sectors you will compare. **Corporate L&D** trains employees for business results. **Higher education** supports courses and faculty. **K-12** supports teachers and students in schools or districts. **Healthcare** trains clinicians and staff, often under compliance rules. **Technology** teaches customers, partners, and employees about products.`},
+ {w:'rowan',t:`A posting says: "Build onboarding for new nurses and track compliance completion." Which sector does that suggest?`,pick:[
+  {t:`Healthcare`,ok:1,fb:{w:'rowan',t:`Right. Nurses as learners and compliance tracking both point to healthcare.`}},
+  {t:`K-12`,ok:0,fb:{w:'rowan',t:`K-12 postings mention teachers, students, and state standards. Nurses and compliance point to healthcare.`}},
+  {t:`Higher education`,ok:0,fb:{w:'rowan',t:`Higher education postings mention faculty and credit-bearing courses. Compliance tracking for nurses points to healthcare.`}}]},
+ {w:'rowan',t:`Now explore each sector yourself. Then take the first check.`}
+]},
+{id:'s1b',type:'guide',obj:['1.1'],title:'Sector Explorer',intro:`Open each tab to see what internships in that sector usually involve. The comparison table at the bottom puts all five side by side.`,blocks:[
+ {k:'tabs',items:[
+ {h:'Corporate L&D',b:`**Typical projects:** onboarding, sales enablement, leadership programs, microlearning.\n**Learners:** employees and managers.\n**Partners:** subject matter experts, business leaders, HR.\n**Tools:** Articulate Storyline and Rise, an LMS, video tools.\n**Internship notes:** success is measured by business results such as ramp time and performance.`},
+ {h:'Higher education',b:`**Typical projects:** online course builds, course redesign, accessibility review.\n**Learners:** college and graduate students.\n**Partners:** faculty, librarians, accessibility staff.\n**Tools:** Canvas or another LMS, Quality Matters rubrics, lecture capture.\n**Internship notes:** work follows the academic calendar and faculty goals.`},
+ {h:'K-12',b:`**Typical projects:** curriculum units, teacher guides, student activities, professional development for teachers.\n**Learners:** students and teachers.\n**Partners:** teachers, curriculum directors, district leaders.\n**Tools:** standards documents, Google Workspace, district platforms.\n**Internship notes:** lessons align to state standards, and work follows the school year.`},
+ {h:'Healthcare',b:`**Typical projects:** annual compliance training, clinical onboarding, patient education.\n**Learners:** nurses, physicians, technicians, and patients.\n**Partners:** clinical educators, regulatory and legal leads.\n**Tools:** an LMS with tracking, simulation, e-learning tools.\n**Internship notes:** accuracy and documentation matter, and reviews are careful.`},
+ {h:'Technology',b:`**Typical projects:** customer tutorials, help articles, certification programs, partner training.\n**Learners:** customers, partners, and new employees.\n**Partners:** product managers, support teams, engineers.\n**Tools:** screen recording, knowledge bases, e-learning tools.\n**Internship notes:** content changes quickly as products change.`}]},
+ {k:'h',t:'At a glance'},
+ {k:'table',head:['Sector','Main goal','Key partner','Typical deliverable'],rows:[
+  ['Corporate L&D','Business results','SMEs and managers','E-learning module'],
+  ['Higher education','Course quality and student success','Faculty','Online course build'],
+  ['K-12','Standards-aligned learning','Teachers','Curriculum unit'],
+  ['Healthcare','Safe, compliant practice','Clinical educators','Compliance course'],
+  ['Technology','Product adoption','Product and support teams','Tutorial or help center']]}
+]},
+{id:'a11',type:'assess',obj:['1.1'],title:'Assessment 1.1: Compare Internship Roles Across Sectors',intro:`Match each sample posting to its sector, then answer two scenario questions.`,pass:6,items:[
+ {k:'match',q:`**Match each posting to the sector it most likely comes from.** Each sector is used once.`,opts:['Corporate L&D','Higher education','K-12','Healthcare','Technology'],rows:[
+  {l:`**Curriculum Intern:** Align lessons to state standards. Create teacher guides and student activities for a district middle school science program.`,a:2,w:'Standards, teacher guides, and a district point to K-12.'},
+  {l:`**Customer Education Intern:** Create tutorials, help articles, and certification quizzes for a software platform. Work with product and support teams.`,a:4,w:'Customers, a software platform, and product teams point to technology.'},
+  {l:`**Learning Experience Intern:** Build microlearning for new sales hires. Work with product managers and sales leaders. Measure impact on ramp time.`,a:0,w:'Employees, business partners, and ramp time point to corporate L&D.'},
+  {l:`**Clinical Education Intern:** Update annual compliance training for nursing staff. Work with clinical educators and regulatory leads.`,a:3,w:'Nursing staff, clinical educators, and regulation point to healthcare.'},
+  {l:`**Instructional Design Assistant:** Help faculty move a gateway course online. Apply Quality Matters standards in Canvas. Review accessibility.`,a:1,w:'Faculty, Quality Matters, and Canvas point to higher education.'}]},
+ {k:'mcq',q:`**Which detail is the strongest sign that a role sits in corporate L&D rather than higher education?**`,opts:['The posting mentions an LMS.','The posting mentions learners who earn course credit.','The posting measures success by business results such as ramp time or productivity.','The posting mentions working with instructors.'],a:2,why:`Business results are the clearest corporate signal. Both sectors use an LMS, and instructors appear in both.`},
+ {k:'mcq',q:`**What is the main difference between a K-12 and a healthcare instructional design internship?**`,opts:['K-12 aligns to academic standards with teachers as partners, while healthcare aligns to regulation with clinical experts as partners.','K-12 uses no technology, while healthcare uses only simulation.','K-12 serves adults, while healthcare serves children.','K-12 has no review process, while healthcare has one.'],a:0,why:`Standards and teachers define K-12 work. Regulation and clinical experts define healthcare work.`}
+]},
+{id:'s1c',type:'guide',obj:['1.2'],title:'Sector Fit Planner',intro:`Answer four questions. The planner suggests the two sectors to explore first. It is a starting point, so treat the result as a suggestion.`,blocks:[
+ {k:'planner',sectors:[
+  {id:'c',n:'Corporate L&D',d:'Employee training tied to business results. Look for L&D, enablement, or talent development teams.'},
+  {id:'h',n:'Higher education',d:'Course design with faculty. Look for teaching and learning centers and online program units.'},
+  {id:'k',n:'K-12',d:'Curriculum and teacher support. Look for districts, county offices, and education nonprofits.'},
+  {id:'hc',n:'Healthcare',d:'Clinical and compliance training. Look for hospital education departments and health systems.'},
+  {id:'t',n:'Technology',d:'Customer and partner education. Look for customer education and enablement teams.'}],
+ qs:[
+  {q:'Who do you most want to teach?',opts:[{t:'Employees',pts:{c:2,t:1}},{t:'College or graduate students',pts:{h:2,k:1}},{t:'Teachers and school students',pts:{k:2,h:1}},{t:'Clinicians and health staff',pts:{hc:2}},{t:'Customers who use a product',pts:{t:2,c:1}}]},
+  {q:'Which work rhythm suits you?',opts:[{t:'Fast, with business deadlines',pts:{c:2,t:2}},{t:'A semester calendar',pts:{h:2,k:1}},{t:'A school-year calendar',pts:{k:2}},{t:'Careful review and approvals',pts:{hc:2}}]},
+  {q:'Which result would motivate you most?',opts:[{t:'Faster ramp time or better performance',pts:{c:2,t:1}},{t:'Higher completion and learning gains',pts:{h:2,k:2}},{t:'Safer, compliant practice',pts:{hc:2}},{t:'More customers using a product well',pts:{t:2}}]},
+  {q:'Which background do you bring?',opts:[{t:'Teaching',pts:{k:2,h:1}},{t:'Business or operations',pts:{c:2}},{t:'Health or science',pts:{hc:2}},{t:'Software or technology',pts:{t:2}},{t:'Graduate coursework or academia',pts:{h:2}}]}]}
+]},
+{id:'j1',type:'job',obj:['1.2'],title:'Job Aid: Sector Decision Worksheet',intro:`Copy this worksheet and use it to compare your top sectors against your own background, goals, and constraints.`,text:`SECTOR DECISION WORKSHEET
+My background (roles, courses, skills):
+
+My goals for this internship:
+
+My constraints (hours per week, location, pay, timing):
+
+SECTOR 1: 
+Why it fits my background:
+Who I would work with:
+What I would build:
+Concern or gap:
+
+SECTOR 2: 
+Why it fits my background:
+Who I would work with:
+What I would build:
+Concern or gap:
+
+MY DECISION
+Target sector or sectors:
+One reason:
+One next step this week:`},
+{id:'a12',type:'assess',obj:['1.2'],title:'Assessment 1.2: Choose Your Target Sectors',intro:`Match four learner profiles to the best-fit sector, then record your own choice.`,pass:3,items:[
+ {k:'mcq',q:`**Dana** taught middle school for four years. She wants to keep working with state standards and teachers. Which sector fits best?`,opts:['Technology customer education','K-12 curriculum design','Healthcare compliance training','Corporate sales training'],a:1,why:`Dana's standards and teacher experience transfer directly to K-12 curriculum work.`},
+ {k:'mcq',q:`**Marcus** works part time in a hospital billing office. He knows regulations and detailed processes and wants to use that knowledge. Which sector fits best?`,opts:['K-12 curriculum design','Higher education course design','Healthcare training','Technology customer education'],a:2,why:`Marcus already knows the regulated healthcare setting, which is the hardest part to learn.`},
+ {k:'mcq',q:`**Priya** is a business analyst who enjoys software tools and metrics. She wants to teach customers how to use products. Which sector fits best?`,opts:['Technology customer education','K-12 curriculum design','Healthcare compliance training','Higher education course design'],a:0,why:`Product knowledge, tools, and a metrics focus match customer education in technology.`},
+ {k:'mcq',q:`**Sam** is a university teaching assistant. He enjoys working with faculty on course redesign and accessibility. Which sector fits best?`,opts:['Corporate L&D','K-12 curriculum design','Healthcare compliance training','Higher education course design'],a:3,why:`Faculty partnership and accessibility work are central to higher education design.`},
+ {k:'reflect',id:'r12',q:`**Your turn (ungraded):** Which one or two sectors fit you best right now? Name one detail from your own background that supports each choice.`}
+]}
+]});
+
+CHAPTERS.push({id:'c2',title:'Chapter 2: Translating Experience into Professional Competencies',time:14,steps:[
+{id:'o2',type:'overview',title:'Chapter 2 at a Glance',goal:`In this chapter you learn the eight competencies behind most postings, then rewrite plain descriptions of your experience in honest professional language.`},
+{id:'s2a',type:'scene',obj:['2.1','2.2'],title:'Say It Like a Designer',bg:'cafe',cast:['jamal','rowan','you'],lines:[
+ {w:'jamal',t:`Hi {name}. I just landed my first design internship. Resume wording was the hardest part. I kept writing things like "made a PowerPoint."`},
+ {w:'rowan',t:`Jamal learned to translate plain activities into professional language. Try it with him. Pick the stronger version each time.`},
+ {w:'jamal',t:`Activity one: "I interviewed my manager about why new hires made errors."`,pick:[
+  {t:`Talked to my manager about work.`,ok:0,fb:{w:'jamal',t:`That drops the purpose. Designers name the problem they investigated.`}},
+  {t:`Conducted a needs analysis interview with a manager to identify causes of new-hire errors.`,ok:1,fb:{w:'jamal',t:`Yes. It names the competency, the method, and the purpose.`}}]},
+ {w:'jamal',t:`Activity two: "I wrote the goals for each lesson."`,pick:[
+  {t:`Wrote measurable learning objectives for six lessons.`,ok:1,fb:{w:'jamal',t:`Right. "Measurable learning objectives" is the professional term, and "six lessons" shows scope.`}},
+  {t:`Wrote some goals.`,ok:0,fb:{w:'jamal',t:`Too vague. Use the field's term and add the scope.`}}]},
+ {w:'jamal',t:`Activity three: "I made a quiz for my class presentation."`,pick:[
+  {t:`Made a quiz.`,ok:0,fb:{w:'jamal',t:`This is accurate, but a recruiter learns nothing about your skill.`}},
+  {t:`Designed a five-question knowledge check aligned to the presentation objectives.`,ok:1,fb:{w:'jamal',t:`Yes. "Aligned to objectives" signals assessment design.`}}]},
+ {w:'jamal',t:`Activity four: "I checked who passed the quiz and what they missed."`,pick:[
+  {t:`Analyzed quiz results to find the most-missed topic and recommended a revision.`,ok:1,fb:{w:'jamal',t:`Right. That shows evaluation and a decision that followed from the data.`}},
+  {t:`Looked at scores.`,ok:0,fb:{w:'jamal',t:`It leaves out what you did with the scores.`}}]},
+ {w:'jamal',t:`Activity five: "I kept my group on schedule."`,pick:[
+  {t:`Was the leader of the group.`,ok:0,fb:{w:'jamal',t:`A title without evidence. Describe what you managed.`}},
+  {t:`Managed a four-week project timeline for a team of four.`,ok:1,fb:{w:'jamal',t:`Yes. It shows project management with scope and duration.`}}]},
+ {w:'rowan',t:`Notice the pattern. **Verb + context + method + deliverable or result.** Use it for every activity you list.`},
+ {w:'rowan',t:`One rule matters more than the formula: **the honesty rule.** Claim only what you did. If a team did the work, name your part. Interviewers will ask you to explain every line.`},
+ {w:'jamal',t:`Last one. You did a class project alone. Which line breaks the honesty rule?`,pick:[
+  {t:`Designed a ten-question knowledge check for a course project.`,ok:0,fb:{w:'rowan',t:`That line is honest. It describes what you did and the setting.`}},
+  {t:`Led a cross-functional team to deploy a company-wide training program.`,ok:1,fb:{w:'rowan',t:`Correct. A solo class project has no cross-functional team and no company-wide deployment. That line would not survive one follow-up question.`}}]}
+]},
+{id:'s2b',type:'guide',obj:['2.1','2.2'],title:'Competency Cards and Rewrite Lab',intro:`Eight competencies appear in most instructional design postings. Flip each card, then use the Rewrite Lab to draft a line from your own experience.`,blocks:[
+ {k:'flip',items:[
+ {f:'Needs analysis',b:`Finding the gap between current and desired performance.\n**Evidence:** interviews, surveys, error reports.`},
+ {f:'Learning objectives and outcomes',b:`Writing measurable statements of what learners will do.\n**Evidence:** objectives for a lesson or unit.`},
+ {f:'Instructional strategy design',b:`Choosing methods that fit the goal, such as scenarios, practice, and job aids.\n**Evidence:** a design document or storyboard.`},
+ {f:'Assessment design',b:`Creating quizzes, rubrics, and practice that measure the objective.\n**Evidence:** an item set mapped to objectives.`},
+ {f:'Content development and media production',b:`Building e-learning, video, graphics, and guides.\n**Evidence:** a finished module or media piece.`},
+ {f:'Stakeholder and SME collaboration',b:`Working with experts and reviewers, and acting on their feedback.\n**Evidence:** review rounds and revisions.`},
+ {f:'Project management',b:`Planning timelines, tasks, and handoffs.\n**Evidence:** a schedule, a tracker, delivered milestones.`},
+ {f:'Evaluation and data analysis',b:`Using results and feedback to judge and improve a design.\n**Evidence:** pilot results and a revision list.`}]},
+ {k:'h',t:'Rewrite Lab'},
+ {k:'text',t:`Fill in each part about one real activity. The draft builds as you type. Remember the honesty rule.`},
+ {k:'write',id:'w2',fmt:`{0} {1}, {2}, {3}.`,fields:[
+  {l:'Verb (past tense)',ph:'Designed'},{l:'Context (what and for whom)',ph:'a ten-question knowledge check for a graduate course project'},{l:'Method',ph:'using a rubric aligned to three objectives'},{l:'Deliverable or result',ph:'and revised two items after peer feedback'}]}
+]},
+{id:'j2',type:'job',obj:['2.1','2.2'],title:'Job Aid: Competency Map and Rewrite Formula',intro:`Keep this next to your resume draft. Copy it into a document and fill in your own examples.`,text:`COMPETENCY MAP
+1. Needs analysis - interviews, surveys, data review
+2. Learning objectives and outcomes - measurable objectives
+3. Instructional strategy design - scenarios, practice, job aids
+4. Assessment design - quizzes, rubrics, item sets
+5. Content development and media - e-learning, video, guides
+6. Stakeholder and SME collaboration - reviews, feedback cycles
+7. Project management - schedules, trackers, handoffs
+8. Evaluation and data analysis - pilots, results, revisions
+
+REWRITE FORMULA
+Verb + context + method + deliverable or result
+
+EXAMPLE
+Plain: "I made a quiz for my class."
+Rewrite: "Designed a ten-question knowledge check for a graduate course project, using a rubric aligned to three objectives, and revised two items after peer feedback."
+
+HONESTY RULE
+Claim only what you did. If a team did the work, name your part.
+
+MY EXAMPLES
+Activity 1 (plain): 
+Activity 1 (rewrite): 
+Competency: 
+
+Activity 2 (plain): 
+Activity 2 (rewrite): 
+Competency: `},
+{id:'a21',type:'assess',obj:['2.1'],title:'Assessment 2.1: Map Experience to Competencies',intro:`Match each activity to the competency it shows best.`,pass:5,items:[
+ {k:'match',q:`**Match each activity to one competency.** Each competency is used at most once.`,opts:['Needs analysis','Learning objectives and outcomes','Instructional strategy design','Assessment design','Content development and media production','Stakeholder and SME collaboration','Project management','Evaluation and data analysis'],rows:[
+  {l:`Compared pre- and post-training scores and revised the weakest lesson.`,a:7,w:'Using results to judge and improve a design is evaluation.'},
+  {l:`Built a task schedule and tracked deadlines for a four-person team.`,a:6,w:'Schedules and deadlines are project management.'},
+  {l:`Interviewed supervisors and reviewed error reports to find why new hires struggled.`,a:0,w:'Finding the cause of a performance gap is needs analysis.'},
+  {l:`Met weekly with a subject matter expert to confirm accuracy.`,a:5,w:'Working with an expert is stakeholder and SME collaboration.'},
+  {l:`Chose a branching scenario and a job aid to teach a decision process.`,a:2,w:'Choosing methods that fit the goal is instructional strategy design.'},
+  {l:`Built a ten-question quiz and a scoring rubric for the unit.`,a:3,w:'Quizzes and rubrics are assessment design.'}]}
+]},
+{id:'a22',type:'assess',obj:['2.2'],title:'Assessment 2.2: Rewrite Experience Professionally',intro:`Choose the strongest rewrites, then build one.`,pass:6,items:[
+ {k:'mcq',q:`**Which rewrite of "I made a quiz for my class" is strongest?**`,opts:['Worked on quiz materials.','Designed a ten-question knowledge check aligned to three learning objectives for a graduate course project.','Helped with an important quiz that was very good.','Responsible for assessments.'],a:1,why:`It has a strong verb, a scope, an alignment, and the setting. The others are vague or claim quality without evidence.`},
+ {k:'mcq',q:`**You completed a solo class project. Which rewrite breaks the honesty rule?**`,opts:['Designed a five-question knowledge check for a course project.','Wrote measurable objectives for a six-lesson unit.','Analyzed pilot results from eight peers and revised a lesson.','Led a cross-functional team to deploy a company-wide training program.'],a:3,why:`A solo class project has no cross-functional team and no company deployment. The other three describe real, bounded work.`},
+ {k:'mcq',q:`**Which line best shows the evaluation competency?**`,opts:['Analyzed learner survey results from a pilot and recommended three revisions to the module.','Gave out a survey.','Looked at the survey.','Was in charge of surveys.'],a:0,why:`It shows the data source, the analysis, and the decision that followed.`},
+ {k:'builder',q:`**Build the strongest bullet.** Choose one phrase for each blank.`,parts:[{sel:['Helped with','Designed','Was part of','Responsible for'],a:1},' ',{sel:['a thing for class','a ten-question knowledge check for a graduate course project','stuff about quizzes','some questions'],a:1},', ',{sel:['somehow','as needed','using a rubric aligned to three learning objectives','with my group'],a:2},', ',{sel:['so it was good','and finished it','and sent it to someone','and revised two items after peer feedback showed confusion'],a:3},'.'],why:`A strong verb, a specific context, a named method, and a result make the line credible.`}
+]}
+]});
+CHAPTERS.push({id:'c3',title:'Chapter 3: Building Application Materials',time:15,steps:[
+{id:'o3',type:'overview',title:'Chapter 3 at a Glance',goal:`In this chapter you learn to write resume bullets that show an action and a result, then choose and present portfolio pieces that show your process.`},
+{id:'s3a',type:'scene',obj:['3.1'],title:'The Thirty-Second Screen',bg:'hall',cast:['patel','rowan','you'],lines:[
+ {w:'patel',t:`Hello, {name}. I'm Ms. Patel, a hiring manager. I screen forty resumes before lunch and give each one about thirty seconds. Let me show you what I see.`},
+ {w:'patel',t:`Bullets that begin with a vague verb tell me nothing. Bullets with an action and a result tell me you can do the work. The formula is: **action verb + what you did + how + result.**`},
+ {w:'patel',t:`Which of these two bullets would earn an interview?`,pick:[
+  {t:`Responsible for creating training materials.`,ok:0,fb:{w:'patel',t:`"Responsible for" describes a duty. I cannot tell what you built, how, or what changed.`}},
+  {t:`Developed a 15-minute onboarding module in Articulate Storyline that cut help-desk questions by 30% in the pilot.`,ok:1,fb:{w:'patel',t:`Yes. I see the product, the tool, the length, and the result.`}}]},
+ {w:'patel',t:`Another pair.`,pick:[
+  {t:`Helped with a course project.`,ok:0,fb:{w:'patel',t:`"Helped with" hides your role.`}},
+  {t:`Redesigned a 40-slide lecture into four scenario-based activities, raising quiz scores from 68% to 85% in a pilot with 12 peers.`,ok:1,fb:{w:'patel',t:`Strong. It states what you changed, the scale, and the evidence.`}}]},
+ {w:'patel',t:`One more. Neither has a number.`,pick:[
+  {t:`Worked on assessments.`,ok:0,fb:{w:'patel',t:`No scope, no method, no review. I learn nothing.`}},
+  {t:`Built a 20-item question bank mapped to six objectives and reviewed it with a subject matter expert.`,ok:1,fb:{w:'patel',t:`This one has no percentage, and it still works. Scope and review are evidence too.`}}]},
+ {w:'rowan',t:`You do not need a number in every bullet. When you have none, show scope: how many items, how many learners, how many reviewers. Then practice in the Bullet Lab.`}
+]},
+{id:'s3b',type:'guide',obj:['3.1'],title:'Bullet Lab',intro:`Learn the formula, study the verb bank, and draft a bullet of your own.`,blocks:[
+ {k:'h',t:'The formula'},
+ {k:'steps',items:[`**Action verb:** start with a strong past-tense verb.`,`**What you did:** name the product or task and its size.`,`**How:** name the method or tool.`,`**Result:** add an outcome, a scope, or a review.`]},
+ {k:'h',t:'Verb bank'},
+ {k:'tabs',items:[
+  {h:'Analyze',b:`Interviewed, surveyed, assessed, mapped, diagnosed.`},
+  {h:'Design',b:`Designed, outlined, storyboarded, sequenced, prototyped.`},
+  {h:'Develop',b:`Built, authored, scripted, produced, programmed.`},
+  {h:'Collaborate',b:`Partnered, facilitated, consulted, presented, coordinated.`},
+  {h:'Evaluate',b:`Measured, analyzed, compared, revised, validated.`}]},
+ {k:'acc',items:[{h:'What if I have no number?',b:`Use scope instead. Count the items you wrote, the learners who tried it, the reviewers who gave feedback, or the revisions you made. Never invent a figure.`},
+  {h:'What if the work was a team project?',b:`Name your part: "Wrote the scripts and storyboards for a four-person team project."`}]},
+ {k:'h',t:'Draft a bullet'},
+ {k:'write',id:'w3',fmt:`{0} {1}, {2}, {3}.`,fields:[{l:'Action verb',ph:'Built'},{l:'What you did',ph:'a 20-item question bank mapped to six objectives'},{l:'How',ph:'using a mapping table'},{l:'Result or scope',ph:'and reviewed it with a subject matter expert'}]},
+ {k:'h',t:'Checklist before you save a bullet'},
+ {k:'check',id:'bl',items:[`It starts with a strong past-tense verb.`,`It names what I made and its size.`,`It names a method or tool.`,`It ends with a result, scope, or review.`,`I can explain every word in an interview.`]}
+]},
+{id:'a31',type:'assess',obj:['3.1'],title:'Assessment 3.1: Write Resume Bullets',intro:`Evaluate four bullets, then build one.`,pass:5,items:[
+ {k:'mcq',q:`**Which bullet is strongest?**`,opts:['Responsible for training materials for the team.','Built a 10-minute microlearning module on password safety in Rise, reviewed by two SMEs and piloted with 15 employees.','Worked on e-learning.','Helped with various training tasks.'],a:1,why:`It has a strong verb, a product, a tool, a review, and a pilot size.`},
+ {k:'mcq',q:`**Which opening is weakest?**`,opts:['Designed','Analyzed','Built','Assisted with'],a:3,why:`"Assisted with" hides your role. The other three are specific action verbs.`},
+ {k:'mcq',q:`**A bullet has no number. What is the best fix?**`,opts:['Invent a plausible percentage.','Delete the bullet.','Add scope, such as the number of items, learners, or reviewers.','Add more adjectives.'],a:2,why:`Scope is honest evidence. Invented numbers fail the honesty rule, and adjectives add no evidence.`},
+ {k:'mcq',q:`**Which result statement is honest and specific?**`,opts:['Reduced quiz errors in a pilot of 8 peers from 5 per person to 2.','Increased company productivity by 200%.','Greatly improved learner outcomes.','Made the training much better.'],a:0,why:`It names the group, the size, and the change. The others claim results with no evidence.`},
+ {k:'builder',q:`**Build the strongest bullet.**`,parts:[{sel:['Was responsible for','Redesigned','Helped with'],a:1},' a 40-slide lecture into four scenario-based activities, ',{sel:['which was about','and also','raising'],a:2},' quiz scores from 68% to 85% in a pilot with 12 peers.'],why:`An action verb and a result phrase turn a duty into evidence.`}
+]},
+{id:'s3c',type:'guide',obj:['3.2'],title:'Portfolio Case Study Anatomy',intro:`A portfolio piece shows process as well as product. Open each section of this sample case study to see why it works.`,blocks:[
+ {k:'h',t:'Sample: Returns Checklist for New Retail Associates (course project)'},
+ {k:'hot',items:[
+  {h:'1. Problem',sample:`New associates made errors on returns, which slowed lines and caused refund mistakes.`,why:`A clear problem shows you start from a need, not a tool.`},
+  {h:'2. My role',sample:`Solo designer for a graduate course project. I interviewed one store manager and built the final piece.`,why:`Naming your role keeps you honest and tells the reader what you did.`},
+  {h:'3. Process',sample:`I interviewed the manager, listed six common errors, drafted objectives, sketched two job aid layouts, and tested one with five peers.`,why:`Process is the part reviewers cannot see in a finished product. It is what they hire for.`},
+  {h:'4. Solution',sample:`A one-page returns checklist with a decision path and three example scenarios. [Screenshot or link]`,why:`Show the work. A link or an image lets the reader judge quality quickly.`},
+  {h:'5. Result',sample:`In a peer pilot, five of five completed a mock return without errors, compared with two of five using the old notes.`,why:`Even a small pilot gives evidence. Report it honestly, including its size.`},
+  {h:'6. Reflection',sample:`I would interview two managers next time because the first had a narrow view of the errors.`,why:`Reflection shows judgment and a willingness to improve.`}]},
+ {k:'acc',items:[{h:'No work experience? Use coursework.',b:`Class projects count. State the course context and your role, and describe the process you followed. Choose projects where you made design decisions.`},
+  {h:'How many pieces?',b:`Three to four strong pieces that show different competencies beat a long list of weaker ones.`}]}
+]},
+{id:'j3',type:'job',obj:['3.2'],title:'Job Aid: Case Study Template and Selection Checklist',intro:`Use this template for each portfolio piece and the checklist to choose which pieces to show.`,text:`CASE STUDY TEMPLATE
+Title: 
+Context (course, client, or setting): 
+1. Problem: What was wrong, and for whom?
+2. My role: What I did, and what others did.
+3. Process: Analysis, objectives, design choices, tools, review.
+4. Solution: Link, screenshot, or short walkthrough.
+5. Result: Pilot data, feedback, or scope delivered.
+6. Reflection: What I learned and what I would change.
+
+SELECTION CHECKLIST
+[ ] Shows at least one competency from the map
+[ ] My role is clear and honest
+[ ] Includes process, not only the final product
+[ ] Opens quickly and works without sign-in
+[ ] Free of confidential or private information
+[ ] Different from my other pieces (variety)
+[ ] One of my three or four strongest`},
+{id:'a32',type:'assess',obj:['3.2'],title:'Assessment 3.2: Select Portfolio Pieces',intro:`Answer four questions about choosing and presenting portfolio pieces.`,pass:3,items:[
+ {k:'mcq',q:`**Which portfolio piece shows the most process?**`,opts:['A screenshot of the final slide.','A case study with problem, role, process, solution, and result.','A link to a finished video with no context.','A list of tools I have used.'],a:1,why:`Process is visible when the reader can follow the problem through to the result.`},
+ {k:'mcq',q:`**You built a project with a group. How do you present it honestly?**`,opts:['Claim the whole project as yours.','Leave it out of the portfolio.','State your role and what you personally did, and describe the team context.','List only the team members.'],a:2,why:`Naming your part lets the reader judge your work and keeps the piece honest.`},
+ {k:'mcq',q:`**You have three strong pieces and five weaker ones. What should you show?**`,opts:['All eight.','Only the newest.','Only the largest.','Three or four of the strongest, covering different competencies.'],a:3,why:`A short, varied set is easier to review and shows range.`},
+ {k:'mcq',q:`**What belongs in the Reflection section of a case study?**`,opts:['What you learned and what you would change.','An apology for any mistakes.','A list of the tools you used.','Your final grade.'],a:0,why:`Reflection shows judgment and growth.`}
+]}
+]});
+
+CHAPTERS.push({id:'c4',title:'Chapter 4: Finding and Pursuing Opportunities',time:15,steps:[
+{id:'o4',type:'overview',title:'Chapter 4 at a Glance',goal:`In this chapter you learn where internships are found and when to use each channel, then draft and practice a short outreach message.`},
+{id:'s4a',type:'guide',obj:['4.1'],title:'Search Channel Guide',intro:`Five channels reach different kinds of opportunities. Flip each card, then use the decision path, phrase bank, and weekly routine.`,blocks:[
+ {k:'flip',items:[
+  {f:'Job boards',b:`LinkedIn, Indeed, and Handshake.\n**Use when:** you want many postings quickly and want alerts.\n**Tip:** search "learning experience," "instructional design," and "training."`},
+  {f:'Career services and faculty',b:`Your university career center and program faculty.\n**Use when:** you want vetted openings or a referral.\n**Tip:** ask faculty which employers hire interns.`},
+  {f:'Professional communities',b:`ATD chapters, LinkedIn groups, and learning conferences.\n**Use when:** you want to learn the field and hear of roles before they are posted.\n**Tip:** attend, ask one question, and follow up.`},
+  {f:'Direct outreach',b:`A short message to someone on a company's learning team.\n**Use when:** a company you admire has no posting.\n**Tip:** ask for a 15-minute conversation, not a job.`},
+  {f:'Current employer',b:`Internal projects and transfers.\n**Use when:** you want to try design work without leaving your job.\n**Tip:** offer to improve one training document, then show the result.`}]},
+ {k:'h',t:'Decision path'},
+ {k:'steps',items:[`Is there a posting that fits? Apply through the job board, and send a short message to someone on the team.`,`No posting, but a company you like? Use direct outreach.`,`Not sure where to start? Visit career services and talk to faculty.`,`Want to learn the field? Join a professional community.`,`Already employed? Ask about internal projects.`]},
+ {k:'acc',items:[{h:'Phrase bank: opening lines',b:`"I read your article on ..."\n"I am a first-year MSIDT student building e-learning modules."\n"I admire how your team approaches ..."`},
+  {h:'Phrase bank: requests',b:`"Would you be open to a 15-minute call in the next two weeks?"\n"I understand if your schedule is full."`}]},
+ {k:'h',t:'Weekly routine'},
+ {k:'check',id:'wk',items:[`Review new postings and save three that fit.`,`Send two outreach messages.`,`Follow up on one earlier message.`,`Update one resume bullet or portfolio piece.`,`Log my activity in the tracker.`]}
+]},
+{id:'a41',type:'assess',obj:['4.1'],title:'Assessment 4.1: Match Goals to Search Channels',intro:`Match each goal to the channel that serves it best.`,pass:4,items:[
+ {k:'match',q:`**Match each goal to a channel.** Each channel is used once.`,opts:['Job boards','Career services and faculty','Professional communities','Direct outreach','Current employer'],rows:[
+  {l:`A company you admire has no internship posted.`,a:3,w:'No posting means you create the conversation yourself.'},
+  {l:`You want to see many postings quickly and set alerts.`,a:0,w:'Boards are built for volume and alerts.'},
+  {l:`You want to try instructional design without leaving your current job.`,a:4,w:'Internal projects let you build evidence where you are.'},
+  {l:`You want a program-vetted opening and a faculty referral.`,a:1,w:'Career services and faculty hold vetted openings and referrals.'},
+  {l:`You want to hear about roles before they are posted and meet practitioners.`,a:2,w:'Communities are where unposted roles are discussed.'}]}
+]},
+{id:'s4b',type:'scene',obj:['4.2'],title:'Anatomy of an Outreach Message',bg:'cafe',cast:['rowan','you'],panel:{title:'Sample message to Alex Rivera',count:true,parts:[
+ {label:'Subject',text:'SJSU IDT student: question about your path into design at Brightpath'},
+ {label:'Greeting',text:'Hi Alex,'},
+ {label:'Connection',text:`I'm a first-year MSIDT student at San Jose State, and I read your article on scenario-based onboarding.`,body:1},
+ {label:'Background',text:`I have taught music for six years and now build e-learning modules in Storyline.`,body:1},
+ {label:'Request',text:`Would you be open to a 15-minute call in the next two weeks to share how you started in instructional design?`,body:1},
+ {label:'Close',text:`I understand if your schedule is full. Thank you for considering it. Best, {name}`,body:1}]},
+lines:[
+ {w:'rowan',t:`A good message is short and specific. Let's build one, part by part, as a message to Alex Rivera, a designer you admire.`,show:0},
+ {w:'rowan',t:`The **subject line** tells Alex who you are and why you wrote. It names your program and the topic.`,show:1},
+ {w:'rowan',t:`Use a short **greeting** with the person's name.`,show:2},
+ {w:'rowan',t:`The **connection** shows you did your homework. Mention one specific thing they wrote or built.`,show:3},
+ {w:'rowan',t:`The **background** line is one sentence about you. Choose the detail that matters for this reader.`,show:4},
+ {w:'rowan',t:`The **request** is small and specific: fifteen minutes, a clear window, one topic. Never ask for a job in a first message.`,show:5},
+ {w:'rowan',t:`The **close** gives the reader an easy way to say no. That makes a yes more likely.`,show:6},
+ {w:'rowan',t:`Check the word count in the message panel. How long should the body be?`,pick:[
+  {t:`Under 100 words.`,ok:1,fb:{w:'rowan',t:`Right. The body of this sample is well under 100 words.`}},
+  {t:`Long enough to explain my full life story.`,ok:0,fb:{w:'rowan',t:`A long message asks too much of a stranger. Keep it short and specific.`}}]}
+]},
+{id:'s4c',type:'scene',obj:['4.2'],title:'The Informational Interview',bg:'call',cast:['alex','rowan','you'],lines:[
+ {w:'alex',t:`Thanks for reaching out, {name}. I have about fifteen minutes. What would you like to know?`},
+ {w:'rowan',t:`Your first question sets the tone. Choose carefully.`},
+ {w:'alex',t:`So, what would you like to ask first?`,pick:[
+  {t:`Can you get me an internship?`,ok:0,fb:{w:'rowan',t:`That asks a stranger for a job on the call. It puts Alex on the spot and closes the conversation.`}},
+  {t:`How did you get started in instructional design, and which skills mattered most in your first year?`,ok:1,fb:{w:'rowan',t:`This invites a story and gives you useful information.`}},
+  {t:`What is your salary?`,ok:0,fb:{w:'rowan',t:`That is too personal for a first call. Ask about the work.`}}]},
+ {w:'alex',t:`Honestly, a portfolio piece with a clear story mattered more than my resume. People wanted to see how I thought.`},
+ {w:'alex',t:`Anything else?`,pick:[
+  {t:`No, thanks.`,ok:0,fb:{w:'rowan',t:`You have limited time and wasted it. Prepare two or three follow-up questions.`}},
+  {t:`That helps. What would you suggest I include in a first case study?`,ok:1,fb:{w:'rowan',t:`A follow-up that builds on the answer shows you listened.`}},
+  {t:`Do you have any openings right now?`,ok:0,fb:{w:'rowan',t:`That turns the call into a request for a job. Keep the focus on learning.`}}]},
+ {w:'alex',t:`Show the problem, your role, your process, and one result. Keep it to one page.`},
+ {w:'alex',t:`We are almost out of time. Any last thoughts?`,pick:[
+  {t:`Could you refer me to your recruiter?`,ok:0,fb:{w:'rowan',t:`Too soon. Alex has just met you. Earn trust first.`}},
+  {t:`Thank you. May I send a short thank-you note, and may I send you an update in a month?`,ok:1,fb:{w:'rowan',t:`This closes warmly and opens a path to stay in touch.`}},
+  {t:`Okay, bye.`,ok:0,fb:{w:'rowan',t:`Always thank the person and ask how to follow up.`}}]},
+ {w:'rowan',t:`Send the thank-you note within 24 hours. Mention one thing you learned and one thing you will do. Then keep your promise and send the update.`}
+]},
+{id:'j4',type:'job',obj:['4.2'],title:'Job Aid: Outreach Templates and Weekly Tracker',intro:`Copy these templates and fill in the brackets. Keep each message short.`,text:`FIRST MESSAGE
+Subject: [Program] student: question about your path into [field] at [company]
+Hi [Name],
+I'm a [year] [program] student at [school], and I read [specific thing they wrote or built]. I have [one relevant detail about you].
+Would you be open to a 15-minute call in the next two weeks to share how you started in instructional design? I understand if your schedule is full.
+Thank you for considering it.
+Best,
+[Your name]
+
+FOLLOW-UP (after one week)
+Hi [Name], I wanted to follow up on my earlier note. I know your schedule is busy. If a short call is not possible, I would appreciate any advice by email. Thank you.
+
+THANK-YOU (within 24 hours)
+Hi [Name], thank you for speaking with me. I learned [one thing]. I will [one action you will take]. May I send you an update in a month?
+
+SUBJECT LINE IDEAS
+[Program] student interested in your work on [topic]
+Question about starting in [field]
+
+CHECKLIST
+[ ] Under 100 words
+[ ] One specific detail about them
+[ ] One small, clear request
+[ ] An easy way to say no
+[ ] Spelling checked
+
+WEEKLY TRACKER
+Week of: 
+Postings saved: 
+Messages sent: 
+Follow-ups sent: 
+Calls held: 
+Next steps: `},
+{id:'a42',type:'assess',obj:['4.2'],title:'Assessment 4.2: Draft an Outreach Message',intro:`Make four decisions to build a message to Jordan Lee, then see the likely response.`,pass:3,items:[
+ {k:'note',t:`**Scenario:** Jordan Lee is a senior instructional designer at a health-tech company. She posted about learner-centered design for clinicians. You are a first-semester MSIDT student with one e-learning module in your portfolio.`},
+ {k:'mcq',q:`**Decision 1: Which subject line do you use?**`,opts:['Hi','MSIDT student interested in your health-tech learning design work','URGENT: Internship request','Please read'],a:1,why:`A clear subject names who you are and why you wrote. Vague or pushy subjects get ignored.`},
+ {k:'mcq',q:`**Decision 2: Which opening do you use?**`,opts:['I need an internship.','Dear Sir or Madam, I am writing to express my great interest in employment opportunities.','I read your post on learner-centered design for clinicians, and the shift-change example stayed with me.','I am applying to every company in the area.'],a:2,why:`A specific detail shows you did your homework.`},
+ {k:'mcq',q:`**Decision 3: How do you describe your background?**`,opts:['A 300-word life story.','Nothing at all.','I am a first-semester MSIDT student and have built one e-learning module in Rise on password safety.','I am the best candidate you will meet.'],a:2,why:`One relevant sentence is enough. Long stories and big claims do not help.`},
+ {k:'mcq',q:`**Decision 4: What do you ask for?**`,opts:['Please hire me.','Please send me every opening.','Would you be open to a 15-minute call in the next two weeks? I understand if your schedule is full.','Call me whenever.'],a:2,why:`A small, specific request with an easy way to decline is the easiest to say yes to.`},
+ {k:'outcome',tiers:[{min:4,h:'Likely response: a reply within a few days',t:`Jordan replies and offers two times for a call. Your message was short, specific, and easy to answer.`},{min:3,h:'Likely response: a polite reply later',t:`Jordan replies in a week with general advice. Review the decision you missed and tighten that part.`},{min:0,h:'Likely response: no reply',t:`Jordan does not reply. Review the explanations above, revise the message, and try again.`}]}
+]}
+]});
+CHAPTERS.push({id:'c5',title:'Chapter 5: Communicating Your Experience in Interviews',time:14,steps:[
+{id:'o5',type:'overview',title:'Chapter 5 at a Glance',goal:`In this chapter you learn to describe a project with ADDIE or SAM and workplace vocabulary, then answer interview questions with a clear STAR structure.`},
+{id:'s5a',type:'scene',obj:['5.1'],title:'Telling Your Project Story with ADDIE',bg:'hall',cast:['rowan','you'],lines:[
+ {w:'rowan',t:`Interviewers love a clear project story. A process framework gives you that structure. The most common is **ADDIE**: Analyze, Design, Develop, Implement, Evaluate.`},
+ {w:'rowan',t:`Here is a sample project. A nonprofit wanted its 40 staff to follow safe password habits. Here is how it went.`},
+ {w:'rowan',t:`First, you surveyed ten staff and found that most reused one password. Which ADDIE phase was that?`,pick:[
+  {t:`Analyze`,ok:1,fb:{w:'rowan',t:`Yes. Surveying staff to find the gap is analysis.`}},
+  {t:`Evaluate`,ok:0,fb:{w:'rowan',t:`Evaluation judges a finished design. Here you were learning what the problem was, which is analysis.`}}]},
+ {w:'rowan',t:`Next you wrote three objectives and sketched a storyboard. Which phase?`,pick:[
+  {t:`Design`,ok:1,fb:{w:'rowan',t:`Right. Objectives and storyboards belong to design.`}},
+  {t:`Implement`,ok:0,fb:{w:'rowan',t:`Implementation is the launch. Planning objectives and a storyboard is design.`}}]},
+ {w:'rowan',t:`You built a ten-minute module in Rise, reviewed it with the IT lead, who was your subject matter expert, and piloted it with eight staff. Then you launched it to all 40.`},
+ {w:'rowan',t:`After launch, you compared quiz scores and reuse rates. Completion reached 92%, and reuse dropped. That is evaluation, and it feeds a revision.`},
+ {w:'rowan',t:`Some teams use **SAM**, the Successive Approximation Model. It builds rough prototypes early and improves them in repeated cycles with reviewers. Say which one you used, and be honest if you mixed them.`},
+ {w:'rowan',t:`Practice telling your own story in the guide that follows.`}
+]},
+{id:'s5b',type:'guide',obj:['5.1'],title:'Framework and Vocabulary Explorer',intro:`Review ADDIE and SAM, learn the vocabulary interviewers use, and draft your own project story.`,blocks:[
+ {k:'tabs',items:[
+  {h:'Analyze',b:`Find the gap and the audience. **Example:** surveyed ten staff about password habits.`},
+  {h:'Design',b:`Set objectives and plan the experience. **Example:** wrote three objectives and a storyboard.`},
+  {h:'Develop',b:`Build and review the materials. **Example:** built a Rise module and reviewed it with the IT lead.`},
+  {h:'Implement',b:`Deliver to learners. **Example:** launched to 40 staff through the LMS.`},
+  {h:'Evaluate',b:`Judge results and plan revisions. **Example:** compared quiz scores and reuse rates.`},
+  {h:'SAM',b:`Successive Approximation Model: build a rough prototype early, review it, and improve it in repeated cycles. It suits projects where needs shift or reviewers want to see progress.`}]},
+ {k:'h',t:'Glossary'},
+ {k:'acc',items:[
+  {h:'SME (subject matter expert)',b:`A person with deep knowledge of the topic who reviews your content.`},
+  {h:'Stakeholder',b:`Anyone with an interest in the project, such as a manager, sponsor, or reviewer.`},
+  {h:'Scope',b:`The boundaries of what a project will and will not include.`},
+  {h:'Pilot',b:`A small trial with a limited group before the full launch.`},
+  {h:'Iteration',b:`One round of building, testing, and revising.`},
+  {h:'Metric',b:`A number used to judge success, such as completion rate or quiz score.`},
+  {h:'Deliverable',b:`A finished product you hand over, such as a module or a job aid.`},
+  {h:'Needs analysis',b:`The process of finding the gap between current and desired performance.`},
+  {h:'Rapid prototype',b:`A quick, rough version of a design used to get early feedback.`}]},
+ {k:'h',t:'Story builder'},
+ {k:'write',id:'w5',fmt:`The project: {0}. In the analysis, I {1}. In design, I {2}. In development, I {3}. At implementation, I {4}. To evaluate, I {5}.`,fields:[
+  {l:'Project and audience',ph:'a password safety module for 40 nonprofit staff'},{l:'Analyze',ph:'surveyed ten staff'},{l:'Design',ph:'wrote three objectives and a storyboard'},{l:'Develop',ph:'built a Rise module and reviewed it with an SME'},{l:'Implement',ph:'launched it through the LMS'},{l:'Evaluate',ph:'compared quiz scores before and after'}]}
+]},
+{id:'a51',type:'assess',obj:['5.1'],title:'Assessment 5.1: Describe a Project with a Framework',intro:`Match actions to ADDIE phases, then terms to meanings.`,pass:8,items:[
+ {k:'match',q:`**Match each action to its ADDIE phase.** Each phase is used once.`,opts:['Analyze','Design','Develop','Implement','Evaluate'],rows:[
+  {l:`Launched the module to 40 staff through the LMS.`,a:3,w:'Delivering to learners is implementation.'},
+  {l:`Surveyed staff about current password habits.`,a:0,w:'Finding the gap and audience is analysis.'},
+  {l:`Compared quiz scores and collected feedback to plan revisions.`,a:4,w:'Judging results is evaluation.'},
+  {l:`Wrote objectives and sketched a storyboard.`,a:1,w:'Planning the experience is design.'},
+  {l:`Built the module in Rise and added knowledge checks.`,a:2,w:'Building the materials is development.'}]},
+ {k:'match',q:`**Match each term to its meaning.** Each meaning is used once.`,opts:['A repeated cycle of building, testing, and revising','A number used to judge success, such as a completion rate','The boundaries of what a project will and will not include','A person with deep topic expertise who reviews content','A small trial with a limited group before full launch'],rows:[
+  {l:`Scope`,a:2,w:'Scope sets what is in and out of a project.'},
+  {l:`SME`,a:3,w:'An SME is a subject matter expert.'},
+  {l:`Iteration`,a:0,w:'An iteration is one round of build, test, and revise.'},
+  {l:`Metric`,a:1,w:'A metric is a measure of success.'},
+  {l:`Pilot`,a:4,w:'A pilot is a limited trial before launch.'}]}
+]},
+{id:'s5c',type:'scene',obj:['5.2'],title:'STAR in Action',bg:'hall',cast:['patel','casey','rowan'],lines:[
+ {w:'rowan',t:`Interviewers ask about your past. The **STAR** structure keeps answers clear: **Situation, Task, Action, Result.** Watch Casey answer the same question twice.`},
+ {w:'patel',t:`Tell me about a time you handled feedback on a project.`},
+ {w:'casey',t:`Um, I got some feedback and I fixed stuff. It went fine.`},
+ {w:'rowan',t:`Notice what is missing: the situation, the specifics, and the result. The interviewer cannot picture anything. Let's try again.`},
+ {w:'patel',t:`Tell me about a time you handled feedback on a project.`},
+ {w:'casey',t:`In my course project, a peer reviewer told me my quiz did not match the objectives. **(Situation)** I needed to fix it before the pilot. **(Task)** I rebuilt five items using a mapping table and checked each one with my reviewer. **(Action)** In the pilot, the group scored 82%, up from 64% on the earlier draft. **(Result)**`},
+ {w:'rowan',t:`Casey used workplace vocabulary: objectives, pilot, mapping, reviewer. Which part of the answer was the measurable result?`,pick:[
+  {t:`"A peer reviewer told me my quiz did not match the objectives."`,ok:0,fb:{w:'rowan',t:`That is the situation. It sets the scene.`}},
+  {t:`"The group scored 82%, up from 64% on the earlier draft."`,ok:1,fb:{w:'rowan',t:`Yes. It names the change and the comparison.`}},
+  {t:`"I rebuilt five items using a mapping table."`,ok:0,fb:{w:'rowan',t:`That is the action. It shows what Casey did.`}}]}
+]},
+{id:'j5',type:'job',obj:['5.2'],title:'Job Aid: Interview Prep Pack',intro:`Use this pack to prepare before each interview. Write your answers in your own words.`,text:`COMMON QUESTIONS
+1. Tell me about a project you are proud of.
+2. How do you handle feedback from a subject matter expert who disagrees?
+3. Describe a time you managed a deadline.
+4. How do you know a training worked?
+5. Why do you want this internship?
+
+STAR TEMPLATE
+Situation: What was the context?
+Task: What did you need to do?
+Action: What did you personally do? Name the method or tool.
+Result: What changed? Use a number or a clear scope.
+
+ADDIE STORY TEMPLATE
+Project and audience:
+Analyze:
+Design:
+Develop:
+Implement:
+Evaluate:
+
+QUESTIONS TO ASK THEM
+What does success look like for an intern in the first 90 days?
+What will I work on, and who will I work with?
+How does the team measure whether training works?
+What tools does the team use?
+
+AFTER THE INTERVIEW
+Send a thank-you note within 24 hours. Mention one specific thing from the conversation.`},
+{id:'a52',type:'assess',obj:['5.2'],title:'Assessment 5.2: Respond to Interview Questions',intro:`Choose the strongest answer to each question, then put the STAR parts in order.`,pass:3,items:[
+ {k:'mcq',q:`**Interviewer: "Tell me about a project you are proud of."**`,opts:[{t:`I am proud of lots of things.`,r:`Interviewer: "Can you give me one example?"`},{t:`In a course project, I designed a password safety module for 40 staff. I surveyed ten of them, wrote three objectives, built it in Rise, and piloted it with eight. Quiz scores rose from 58% to 85%.`,r:`Interviewer: "Thank you. That is clear. Tell me more about the pilot."`},{t:`I worked on a module and it went well.`,r:`Interviewer: "What did you do, specifically?"`},{t:`My group did a great job on a project.`,r:`Interviewer: "What was your part?"`}],a:1,why:`It names the project, your actions, the framework steps, and a result.`},
+ {k:'mcq',q:`**Interviewer: "How do you handle feedback from a subject matter expert who disagrees with your design?"**`,opts:[{t:`I do what the expert says.`,r:`Interviewer: "Even if it hurts the learner experience?"`},{t:`I ignore it if I am sure I am right.`,r:`Interviewer: "That could be risky when experts review your work."`},{t:`I ask for the reason, show how my design supports the objective, and revise where the expert has a point. In my course project, this led me to rebuild five items.`,r:`Interviewer: "Good. You listen and you stay anchored to the objectives."`},{t:`I avoid disagreements.`,r:`Interviewer: "How would you reach agreement, then?"`}],a:2,why:`It shows listening, reasoning from objectives, and a real example.`},
+ {k:'mcq',q:`**Interviewer: "What questions do you have for us?"**`,opts:[{t:`No questions.`,r:`Interviewer: "Nothing at all? That is surprising."`},{t:`How soon can I get a raise?`,r:`Interviewer: "That is not what we expected for an internship."`},{t:`What time does the workday end?`,r:`Interviewer: "We can cover logistics later."`},{t:`What does success look like for an intern in the first 90 days, and what will I work on?`,r:`Interviewer: "Good questions. Let me describe the first project."`}],a:3,why:`Questions about success and the work show you are ready to contribute.`},
+ {k:'order',q:`**Put the four STAR parts in order.**`,items:['Situation','Task','Action','Result'],shuffled:['Result','Situation','Action','Task'],why:`STAR runs Situation, Task, Action, Result.`}
+]}
+]});
+
+CHAPTERS.push({id:'c6',title:'Wrap-Up',time:2,steps:[
+{id:'s6a',type:'scene',title:'Where You Go From Here',bg:'office',cast:['rowan','you'],lines:[
+ {w:'rowan',t:`{name}, you have covered the whole search: the landscape, your competencies, your materials, your outreach, and your interviews.`},
+ {w:'rowan',t:`The next step is action. Choose one small task for this week and write it in your plan on the next page.`},
+ {w:'rowan',t:`Review your mastery by objective, tick your readiness checklist, and print your record. Good luck.`}
+]},
+{id:'s6b',type:'wrap',title:'Readiness, Plan, and Certificate',ready:[`I can name the main sectors and pick one or two targets.`,`I can describe my experience using the eight competencies.`,`My resume has at least three bullets that follow the formula.`,`I have one portfolio piece with a case study.`,`I know which search channel I will use first.`,`I have a short outreach message ready to send.`,`I can answer an interview question using STAR.`],plan:[{l:'Target sector or sectors',ph:'Technology customer education'},{l:'This week I will',ph:'Send two outreach messages'},{l:'I will know it worked when',ph:'I have one call scheduled'}]}
+]});
+const KEY='idintern_v2';
+const BLANK=()=>({name:'',cur:0,done:{},scores:{},notes:{},checks:{},write:{},plan:{}});
+let S=BLANK();
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=(s,r)=>(r||document).querySelector(s);
+function el(tag,p,...kids){const e=document.createElement(tag);if(p)for(const k in p){const v=p[k];if(k==='class')e.className=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rich=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const plain=s=>String(s).replace(/\*\*/g,'');
+const sub=s=>String(s).replace(/\{name\}/g,S.name||'friend');
+const CAST={
+ rowan:{n:'Coach Rowan',skin:'#c68642',hair:'#2b2b2b',shirt:'#4d6b57',gl:0,long:0},
+ jamal:{n:'Jamal',skin:'#8d5524',hair:'#1b1b1b',shirt:'#b0794d',gl:0,long:0},
+ patel:{n:'Ms. Patel',skin:'#e0ac69',hair:'#3b2f2f',shirt:'#7b6a8f',gl:1,long:1},
+ alex:{n:'Alex Rivera',skin:'#f1c27d',hair:'#8b5a2b',shirt:'#5f7f6a',gl:1,long:0},
+ casey:{n:'Casey',skin:'#ffdbac',hair:'#b45309',shirt:'#b0788a',gl:0,long:1},
+ you:{n:'You',skin:'#d9a066',hair:'#222',shirt:'#5f7a96',gl:0,long:0}
+};
+function avatar(k){const c=CAST[k];
+ return `<svg viewBox="0 0 120 170" aria-hidden="true" focusable="false">${c.long?`<path d="M30 70 Q30 20 60 20 Q90 20 90 70 L90 110 L30 110Z" fill="${c.hair}"/>`:''}<path d="M10 170 Q10 112 60 112 Q110 112 110 170Z" fill="${c.shirt}"/><rect x="50" y="95" width="20" height="22" rx="8" fill="${c.skin}"/><ellipse cx="60" cy="68" rx="29" ry="33" fill="${c.skin}"/><path d="M31 64 Q32 30 60 30 Q88 30 89 64 Q78 46 60 46 Q42 46 31 64Z" fill="${c.hair}"/><circle cx="49" cy="70" r="3" fill="#222"/><circle cx="71" cy="70" r="3" fill="#222"/><path d="M49 84 Q60 93 71 84" stroke="#7a3b2e" stroke-width="3" fill="none" stroke-linecap="round"/>${c.gl?'<g fill="none" stroke="#222" stroke-width="2.5"><circle cx="49" cy="70" r="9"/><circle cx="71" cy="70" r="9"/><path d="M58 70h4"/></g>':''}</svg>`}
+const FLAT=[];
+CHAPTERS.forEach((c,ci)=>c.steps.forEach((s,si)=>FLAT.push({ci,si,c,s})));
+const ASSESS=FLAT.filter(f=>f.s.type==='assess');
+const TYPE={scene:'Role-play scene',guide:'Interactive guide',job:'Job aid',assess:'Scored check',overview:'Chapter overview',path:'Learning path',wrap:'Wrap-up'};
+let finished=false;
+const nm=()=>S.name||'You';
+const maxOf=it=>it.k==='mcq'?1:it.k==='match'?it.rows.length:it.k==='builder'?it.parts.filter(p=>typeof p!=='string').length:it.k==='order'?1:0;
+const totalMax=s=>s.items.reduce((a,it)=>a+maxOf(it),0);
+
+/* ---------- alignment helpers (built from the data, so they cannot drift) ---------- */
+const OBJIDS=Object.keys(OBJ);
+const matsFor=id=>FLAT.map((f,i)=>({f,i})).filter(x=>x.f.s.obj&&x.f.s.obj.includes(id)&&x.f.s.type!=='assess');
+const assFor=id=>{const i=FLAT.findIndex(f=>f.s.type==='assess'&&f.s.obj.includes(id));return {f:FLAT[i],i}};
+const chapOf=id=>assFor(id).f.c;
+const linkBtn=(i,t)=>el('button',{class:'linkbtn',onclick:()=>go(i)},t);
+function alignStrip(s){if(!s.obj)return null;const lab=s.type==='assess'?'Assesses':'Supports';
+ return el('div',{class:'align'},el('div',null,el('span',{class:'chip'},TYPE[s.type]),el('b',null,lab+(s.obj.length>1?' objectives':' objective'))),s.obj.map(o=>el('div',null,el('b',null,o+': '),OBJ[o])))}
+
+/* ---------- scene ---------- */
+function transcript(step){const d=el('details',{class:'tr'},el('summary',null,'Read the full script of this scene'));
+ if(step.panel)d.append(el('p',null,el('b',null,step.panel.title+': '),step.panel.parts.map(p=>p.label+': '+sub(p.text)).join(' | ')));
+ step.lines.forEach(L=>{d.append(el('p',null,el('b',null,(L.w==='you'?nm():CAST[L.w].n)+': '),plain(sub(L.t))));
+  if(L.pick){const ul=el('ul');L.pick.forEach(o=>ul.append(el('li',null,'Choice ('+(o.ok?'strong':'weaker')+'): '+plain(sub(o.t))+' Response, '+(o.fb.w?CAST[o.fb.w].n:'')+': '+plain(sub(o.fb.t)))));d.append(ul)}});
+ return d}
+function renderScene(step,box){
+ const wrap=el('div',{class:'scene'});
+ const stage=el('div',{class:'stage bg-'+(step.bg||'office'),role:'group','aria-label':'Scene characters'});
+ const chars={};
+ step.cast.forEach(k=>{const d=el('div',{class:'char',role:'img','aria-label':k==='you'?nm()+' (you)':CAST[k].n},el('div',{class:'av',html:avatar(k)}),el('div',{class:'cn','aria-hidden':'true'},k==='you'?nm():CAST[k].n));chars[k]=d;stage.append(d)});
+ const pbox=step.panel?el('div',{class:'panel',role:'group','aria-label':step.panel.title}):null;
+ const dlg=el('div',{class:'dlg','aria-live':'polite'});
+ wrap.append(stage);if(pbox)wrap.append(pbox);wrap.append(dlg);box.append(wrap);
+ let i=0,show=0;
+ function drawPanel(){if(!pbox)return;pbox.innerHTML='';pbox.append(el('b',null,step.panel.title));
+  step.panel.parts.slice(0,show).forEach(p=>pbox.append(el('div',{class:'part'},el('small',null,p.label),sub(p.text))));
+  if(step.panel.count&&show>=step.panel.parts.length){const body=step.panel.parts.filter(p=>p.body).map(p=>sub(p.text)).join(' ');pbox.append(el('div',{class:'part'},el('small',null,'Body word count'),String(body.trim().split(/\s+/).length)+' words (aim for under 100)'))}}
+ function advance(){i++;if(i>=step.lines.length)end();else line()}
+ function end(){finished=true;refreshNav();dlg.innerHTML='';dlg.append(el('div',{class:'tag'},'Scene complete'),el('div',{class:'txt'},'Use Continue to move on, or replay this scene.'),el('div',{class:'acts'},el('button',{class:'btn small',onclick:()=>{i=0;show=0;drawPanel();line()}},'Replay scene')))}
+ function nextBtn(){const b=el('button',{class:'btn small',onclick:advance},i===step.lines.length-1?'Finish scene':'Next');return b}
+ function line(){
+  const L=step.lines[i];dlg.innerHTML='';
+  Object.keys(chars).forEach(k=>{chars[k].classList.toggle('on',k===L.w);chars[k].classList.toggle('dim',k!==L.w)});
+  if(L.show!=null){show=L.show;drawPanel()}
+  dlg.append(el('div',{class:'tag'},(L.w==='you'?nm():CAST[L.w].n)+' says'),el('div',{class:'txt',html:rich(sub(L.t))}));
+  const acts=el('div',{class:'acts'});
+  if(L.ask){const inp=el('input',{type:'text',maxlength:'30',placeholder:'Your first name','aria-label':'Your first name',value:S.name||''});
+   const go2=()=>{S.name=inp.value.trim()||'friend';save();Object.keys(chars).forEach(k=>{if(k==='you')chars[k].querySelector('.cn').textContent=S.name});advance()};
+   inp.addEventListener('keydown',e=>{if(e.key==='Enter')go2()});acts.append(inp,el('button',{class:'btn small',onclick:go2},'Continue'));dlg.append(acts);setTimeout(()=>inp.focus(),50)}
+  else if(L.pick){const wrapO=el('div',{role:'group','aria-label':'Choose a response'});
+   L.pick.forEach((o,oi)=>{const b=el('button',{class:'opt'},sub(o.t));b.addEventListener('click',()=>{
+     wrapO.querySelectorAll('button').forEach((x,xi)=>{x.disabled=true;if(xi===oi)x.classList.add(o.ok?'good':'weak')});
+     dlg.append(el('div',{class:'fbk'},el('div',{class:'lab'},(o.ok?'Strong choice':'Weaker choice')+(o.fb.w?' · '+CAST[o.fb.w].n:'')),el('div',{html:rich(sub(o.fb.t))})));
+     const nb=nextBtn();dlg.append(el('div',{class:'acts'},nb));nb.focus()});
+    wrapO.append(b)});dlg.append(wrapO)}
+  else{acts.append(nextBtn());dlg.append(acts)}
+ }
+ drawPanel();line();
+ box.append(el('button',{class:'skip',onclick:()=>{finished=true;refreshNav();end()}},'Skip this scene'));
+ box.append(transcript(step));
+}
+
+/* ---------- guide blocks ---------- */
+function block(b){
+ const k=b.k;
+ if(k==='text')return el('p',{html:rich(b.t)});
+ if(k==='h')return el('h3',null,b.t);
+ if(k==='steps')return el('ol',{class:'steps'},b.items.map(t=>el('li',{html:rich(t)})));
+ if(k==='table')return el('div',{style:'overflow-x:auto'},el('table',null,el('tr',null,b.head.map(h=>el('th',{scope:'col'},h))),b.rows.map(r=>el('tr',null,r.map(c=>el('td',{html:rich(c)}))))));
+ if(k==='tabs'){const bar=el('div',{class:'tabs',role:'tablist'});const body=el('div',{class:'tabbody',role:'tabpanel',tabindex:'0'});
+  const sel=i=>{[...bar.children].forEach((x,xi)=>{x.classList.toggle('on',xi===i);x.setAttribute('aria-selected',xi===i?'true':'false')});body.innerHTML=rich(b.items[i].b)};
+  b.items.forEach((it,i)=>bar.append(el('button',{class:'tab',role:'tab',onclick:()=>sel(i)},it.h)));sel(0);return el('div',null,bar,body)}
+ if(k==='flip'){return el('div',{class:'grid'},b.items.map(it=>{const c=el('button',{class:'flip','aria-expanded':'false'},el('div',{class:'f'},it.f),el('div',{class:'hint'},'Select to flip'));let o=false;
+   c.addEventListener('click',()=>{o=!o;c.classList.toggle('open',o);c.setAttribute('aria-expanded',o?'true':'false');c.innerHTML='';c.append(o?el('div',{html:rich(it.b)}):el('div',{class:'f'},it.f),el('div',{class:'hint'},o?'Select to flip back':'Select to flip'))});return c}))}
+ if(k==='acc')return el('div',null,b.items.map(it=>el('details',null,el('summary',null,it.h),el('div',{html:rich(it.b)}))));
+ if(k==='check'){return el('div',{class:'chk'},b.items.map((t,i)=>{const id=b.id+i;const cb=el('input',{type:'checkbox'});cb.checked=!!S.checks[id];cb.addEventListener('change',()=>{S.checks[id]=cb.checked;save()});return el('label',null,cb,el('span',{html:rich(t)}))}))}
+ if(k==='hot'){return el('div',null,b.items.map(it=>{const why=el('div',{class:'why good',style:'display:none',html:rich(it.why)});const btn=el('button',{class:'btn ghost small','aria-expanded':'false'},'Why this works');btn.addEventListener('click',()=>{const o=why.style.display==='none';why.style.display=o?'block':'none';btn.setAttribute('aria-expanded',o?'true':'false');btn.textContent=o?'Hide':'Why this works'});
+   return el('div',{style:'margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff'},el('b',null,it.h),el('div',{html:rich(it.sample),style:'margin:4px 0 8px'}),btn,why)}))}
+ if(k==='write'){const wrap=el('div');const out=el('div',{class:'out','aria-live':'polite'});
+  const vals=S.write[b.id]||[];
+  const draw=()=>{out.textContent=b.fmt.replace(/\{(\d)\}/g,(m,n)=>(vals[n]||'['+b.fields[n].l.toLowerCase()+']'))};
+  b.fields.forEach((f,i)=>{const id='w_'+b.id+i;const inp=el('input',{type:'text',id,placeholder:f.ph||'',value:vals[i]||''});inp.addEventListener('input',()=>{vals[i]=inp.value;S.write[b.id]=vals;save();draw()});wrap.append(el('label',{class:'q',for:id,style:'display:block'},f.l),inp)});
+  draw();wrap.append(el('div',{class:'q'},'Your draft'),out,copyBtn(()=>out.textContent));return wrap}
+ if(k==='planner'){const picks=[];const res=el('div',{'aria-live':'polite'});const wrap=el('div');
+  b.qs.forEach((q,qi)=>{const g=el('div',{role:'group','aria-label':q.q});g.append(el('div',{class:'q'},(qi+1)+'. '+q.q));
+   q.opts.forEach((o,oi)=>{const c=el('button',{class:'choice','aria-pressed':'false'},o.t);c.addEventListener('click',()=>{picks[qi]=oi;[...g.querySelectorAll('.choice')].forEach((x,xi)=>{x.classList.toggle('sel',xi===oi);x.setAttribute('aria-pressed',xi===oi?'true':'false')})});g.append(c)});wrap.append(g)});
+  wrap.append(el('button',{class:'btn',style:'margin-top:10px',onclick:()=>{
+    if(Object.keys(picks).length<b.qs.length||picks.some(p=>p==null)){res.innerHTML='';res.append(el('div',{class:'res fail'},'Answer all four questions first.'));return}
+    const tot={};b.sectors.forEach(s=>tot[s.id]=0);picks.forEach((p,qi)=>{const pts=b.qs[qi].opts[p].pts;for(const s in pts)tot[s]+=pts[s]});
+    const ranked=b.sectors.slice().sort((x,y)=>tot[y.id]-tot[x.id]).slice(0,2);
+    res.innerHTML='';res.append(el('div',{class:'out'},el('b',null,'Your best-fit sectors to explore first'),ranked.map(s=>el('p',null,el('b',null,s.n+': '),s.d))))}},'See my suggestions'),res);return wrap}
+ return el('div')
+}
+function copyBtn(get){const b=el('button',{class:'btn small'},'Copy text');b.addEventListener('click',()=>{const t=get();const done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy text',1500)};
+  try{navigator.clipboard.writeText(t).then(done,()=>fb())}catch(e){fb()}
+  function fb(){const ta=el('textarea',{style:'position:fixed;left:-999px','aria-hidden':'true'});ta.value=t;document.body.append(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}ta.remove()}});return b}
+
+/* ---------- assessments ---------- */
+function renderAssess(step,box){
+ const card=el('div',{class:'card'});box.append(card);
+ const mx=totalMax(step);
+ card.append(el('p',{html:rich(step.intro)}),el('p',{class:'muted'},`How this works: answer every item, then press "Check my answers" to see your score and an explanation for each item. Pass mark: ${step.pass} of ${mx} points. You can retry, and your best score is saved on this device.`));
+ const body=el('div');card.append(body);const resBox=el('div',{role:'status','aria-live':'polite'});
+ let units=[];
+ function build(){
+  body.innerHTML='';resBox.innerHTML='';units=[];
+  step.items.forEach((it,ix)=>{const u=makeItem(it,step,ix);units.push(u);body.append(u.node)});
+  const subBtn=el('button',{class:'btn',style:'margin-top:14px',onclick:submit},'Check my answers');body.append(subBtn,resBox);
+  function submit(){
+   let pts=0,max=0;units.forEach(u=>{if(u.grade){const r=u.grade();pts+=r.pts;max+=r.max}});
+   units.forEach(u=>{if(u.after)u.after(units)});
+   const ok=pts>=step.pass;const prev=S.scores[step.id]||{best:0};
+   S.scores[step.id]={best:Math.max(prev.best,pts),max,pass:ok||prev.pass||false,last:pts};save();
+   resBox.innerHTML='';resBox.append(el('div',{class:'res '+(ok?'pass':'fail')},`Score: ${pts} of ${max}. `+(ok?'You met the mastery mark.':`You need ${step.pass} to meet the mastery mark. Read the explanations, then try again.`)+` Best so far: ${S.scores[step.id].best}.`),
+    el('button',{class:'btn ghost small',style:'margin-top:10px',onclick:()=>{build();card.scrollIntoView({behavior:'smooth',block:'start'})}},'Try again'));
+   subBtn.disabled=true;finished=true;refreshNav();resBox.scrollIntoView({behavior:'smooth',block:'nearest'})}
+ }
+ build();
+}
+function makeItem(it,step,ix){
+ const node=el('div');const qid='q_'+step.id+'_'+ix;
+ if(it.k==='note'){node.append(el('div',{class:'why'},el('div',{html:rich(it.t)})));return {node}}
+ if(it.k==='reflect'){const ta=el('textarea',{id:qid,placeholder:'Write here. This is ungraded and stays on your device.'});ta.value=S.notes[it.id]||'';ta.addEventListener('input',()=>{S.notes[it.id]=ta.value;save()});node.append(el('label',{class:'q',for:qid,style:'display:block',html:rich(it.q)}),ta);return {node}}
+ if(it.k==='mcq'){let sel=null;const btns=[];const fb=el('div',{'aria-live':'polite'});
+  node.append(el('div',{class:'q',id:qid,html:rich(it.q)}));const grp=el('div',{role:'group','aria-labelledby':qid});node.append(grp);
+  it.opts.forEach((o,oi)=>{const t=typeof o==='string'?o:o.t;const b=el('button',{class:'choice','aria-pressed':'false'},t);b.addEventListener('click',()=>{if(b.disabled)return;sel=oi;btns.forEach((x,xi)=>{x.classList.toggle('sel',xi===oi);x.setAttribute('aria-pressed',xi===oi?'true':'false')})});btns.push(b);grp.append(b)});node.append(fb);
+  const u={node,correct:false,mcq:true,grade(){btns.forEach(b=>b.disabled=true);const ok=sel===it.a;u.correct=ok;btns.forEach((b,i)=>{b.classList.remove('sel');if(i===it.a){b.classList.add('right');b.append(' (correct answer)')}else if(i===sel){b.classList.add('wrong');b.append(' (your answer)')}});
+   fb.innerHTML='';const ch=sel!=null&&typeof it.opts[sel]!=='string'?it.opts[sel]:null;
+   if(ch&&ch.r)fb.append(el('div',{class:'why '+(ok?'good':'bad'),html:rich(ch.r)}));
+   fb.append(el('div',{class:'why '+(ok?'good':'bad')},el('b',null,sel==null?'No answer selected. ':ok?'Correct. ':'Not quite. '),it.why));return {pts:ok?1:0,max:1}}};
+  return u}
+ if(it.k==='match'){const sels=[];node.append(el('div',{class:'q',html:rich(it.q)}));
+  const refresh=()=>{const used=new Set(sels.map(s=>s.value).filter(v=>v!==''));sels.forEach(s=>[...s.options].forEach(o=>{if(o.value!=='')o.disabled=used.has(o.value)&&s.value!==o.value}))};
+  it.rows.forEach((r,ri)=>{const id=qid+'_'+ri;const s=el('select',{id,'aria-labelledby':id+'l'});s.append(el('option',{value:''},'Choose...'));it.opts.forEach((o,oi)=>s.append(el('option',{value:String(oi)},o)));s.addEventListener('change',refresh);sels.push(s);
+   node.append(el('div',{class:'mrow'},el('div',{class:'l',id:id+'l',html:rich(r.l)}),s))});
+  return {node,grade(){let p=0;sels.forEach((s,i)=>{s.disabled=true;const ok=s.value===String(it.rows[i].a);if(ok)p++;s.classList.add(ok?'right':'wrong');const row=s.parentNode;row.append(el('div',{class:'why '+(ok?'good':'bad'),style:'flex:1 1 100%',html:rich((ok?'Correct. ':'Not quite. Best match: **'+it.opts[it.rows[i].a]+'.** ')+(it.rows[i].w||''))}))});return {pts:p,max:it.rows.length}}}}
+ if(it.k==='builder'){node.append(el('div',{class:'q',html:rich(it.q)}));const sels=[];const sent=el('div',{class:'sent'});
+  it.parts.forEach((p,pi)=>{if(typeof p==='string')sent.append(p);else{const s=el('select',{'aria-label':'Phrase '+(sels.length+1)+' of '+it.parts.filter(x=>typeof x!=='string').length});s.append(el('option',{value:''},'Choose...'));p.sel.forEach((o,oi)=>s.append(el('option',{value:String(oi)},o)));sels.push({s,a:p.a});sent.append(s)}});
+  node.append(sent);const fb=el('div',{'aria-live':'polite'});node.append(fb);
+  return {node,grade(){let pts=0;sels.forEach(x=>{x.s.disabled=true;const ok=x.s.value===String(x.a);if(ok)pts++;x.s.classList.add(ok?'right':'wrong')});fb.innerHTML='';fb.append(el('div',{class:'why '+(pts===sels.length?'good':'bad'),html:rich(it.why+(pts===sels.length?'':' Strong answer: '+it.parts.map(p=>typeof p==='string'?p:p.sel[p.a]).join('')))}));return {pts,max:sels.length}}}}
+ if(it.k==='order'){node.append(el('div',{class:'q',html:rich(it.q)}));const sels=[];
+  it.items.forEach((x,i)=>{const s=el('select',{'aria-label':'Position '+(i+1)});s.append(el('option',{value:''},'Choose...'));it.shuffled.forEach(o=>s.append(el('option',{value:o},o)));sels.push(s);node.append(el('div',{class:'mrow'},el('div',{class:'l'},'Position '+(i+1)),s))});
+  const fb=el('div',{'aria-live':'polite'});node.append(fb);
+  return {node,grade(){sels.forEach(s=>s.disabled=true);const ok=sels.every((s,i)=>s.value===it.items[i]);sels.forEach((s,i)=>s.classList.add(s.value===it.items[i]?'right':'wrong'));fb.append(el('div',{class:'why '+(ok?'good':'bad')},el('b',null,ok?'Correct. ':'Not quite. '),it.why));return {pts:ok?1:0,max:1}}}}
+ if(it.k==='outcome'){const o=el('div',{'aria-live':'polite'});node.append(o);return {node,after(us){const n=us.filter(u=>u.mcq&&u.correct).length;const t=n>=it.tiers[0].min?it.tiers[0]:n>=it.tiers[1].min?it.tiers[1]:it.tiers[2];o.innerHTML='';o.append(el('div',{class:'out'},el('b',null,t.h),el('p',{html:rich(t.t)})))}}}
+ return {node}
+}
+
+/* ---------- job aid, guide, overview, path ---------- */
+function renderJob(step,box){const c=el('div',{class:'card'});c.append(el('p',{html:rich(step.intro)}));const pre=el('div',{class:'job',role:'region','aria-label':step.title,tabindex:'0'},step.text);c.append(pre,el('div',{style:'margin-top:10px'},copyBtn(()=>step.text)));box.append(c)}
+function renderGuide(step,box){const c=el('div',{class:'card'});c.append(el('p',{html:rich(step.intro)}));step.blocks.forEach(b=>c.append(block(b)));box.append(c)}
+function renderOverview(step,box){
+ const f=FLAT[S.cur];const objs=[];f.c.steps.forEach(s=>(s.obj||[]).forEach(o=>{if(!objs.includes(o))objs.push(o)}));
+ const c=el('div',{class:'card'});c.append(el('p',{html:rich(step.goal)}));
+ c.append(el('h3',null,'How this chapter lines up'),el('p',{class:'muted'},'Each objective has materials to learn and practice with, then a scored check. Select any title to jump to it.'));
+ const rows=objs.map(o=>{const a=assFor(o);return el('tr',null,
+  el('td',null,el('b',null,o),el('br'),OBJ[o]),
+  el('td',null,matsFor(o).map(m=>el('div',null,el('span',{class:'tchip'},TYPE[m.f.s.type]),linkBtn(m.i,m.f.s.title)))),
+  el('td',null,el('div',null,linkBtn(a.i,a.f.s.title)),el('div',{class:'muted'},`Pass mark: ${a.f.s.pass} of ${totalMax(a.f.s)}`)))});
+ c.append(el('div',{style:'overflow-x:auto'},el('table',null,el('tr',null,['Objective','Learn and practice','Show mastery'].map(h=>el('th',{scope:'col'},h))),rows)));
+ c.append(el('p',{class:'muted'},`Time for this chapter: about ${f.c.time} minutes.`));
+ box.append(c)}
+function renderPath(step,box){
+ const c=el('div',{class:'card'});
+ c.append(el('p',{html:rich(step.goal)}),el('h3',null,'Time and chapters'));
+ const tot=CHAPTERS.reduce((a,x)=>a+x.time,0);
+ c.append(el('div',{style:'overflow-x:auto'},el('table',null,el('tr',null,['Part','Minutes'].map(h=>el('th',{scope:'col'},h))),CHAPTERS.map(x=>el('tr',null,el('td',null,x.title),el('td',null,String(x.time)))),el('tr',null,el('td',null,el('b',null,'Total')),el('td',null,el('b',null,'about '+tot))))));
+ c.append(el('h3',null,'Objectives, materials, and checks'));
+ const rows=OBJIDS.map(o=>{const a=assFor(o);const ms=matsFor(o);return el('tr',null,
+  el('td',null,el('b',null,o),el('br'),OBJ[o]),
+  el('td',null,a.f.c.title.replace(/:.*/,'')),
+  el('td',null,ms.length+' materials: '+ms.map(m=>TYPE[m.f.s.type].toLowerCase()).join(', ')),
+  el('td',null,linkBtn(a.i,a.f.s.title.replace(/^Assessment [\d.]+: /,'')),el('div',{class:'muted'},`Pass: ${a.f.s.pass} of ${totalMax(a.f.s)}`)))});
+ c.append(el('div',{style:'overflow-x:auto'},el('table',null,el('tr',null,['Objective','Chapter','Materials','Scored check'].map(h=>el('th',{scope:'col'},h))),rows)));
+ box.append(c)}
+
+/* ---------- wrap-up ---------- */
+function renderWrap(step,box){
+ S.done[step.id]=1;save();
+ const c1=el('div',{class:'card'},el('h3',null,'Readiness checklist'),el('p',{class:'muted'},'Tick what you can already do or have started.'),block({k:'check',id:'ready',items:step.ready}));
+ const c2=el('div',{class:'card'},el('h3',null,'Your action plan for this week'));
+ step.plan.forEach((p,i)=>{const id='plan'+i;const t=el('input',{type:'text',id,placeholder:p.ph,value:S.plan[i]||''});t.addEventListener('input',()=>{S.plan[i]=t.value;save()});c2.append(el('label',{class:'q',for:id,style:'display:block'},p.l),t)});
+ const rows=OBJIDS.map(o=>{const a=assFor(o);const sc=S.scores[a.f.s.id];return el('tr',null,el('td',null,el('b',null,o),el('br'),OBJ[o]),el('td',null,a.f.s.title.replace(/^Assessment [\d.]+: /,'')),el('td',null,sc?`${sc.best} of ${sc.max}`:'Not attempted'),el('td',null,el('span',{class:'badge '+(sc?(sc.pass?'p':'n'):'o')},sc?(sc.pass?'Mastered':'Keep practicing'):'Open')),el('td',null,linkBtn(a.i,sc&&sc.pass?'Review':'Practice')))});
+ const c3=el('div',{class:'card'},el('h3',null,'Mastery by learning objective'),el('div',{style:'overflow-x:auto'},el('table',null,el('tr',null,['Objective','Scored check','Best score','Status','Go to'].map(h=>el('th',{scope:'col'},h))),rows)));
+ const passed=ASSESS.filter(a=>S.scores[a.s.id]&&S.scores[a.s.id].pass).length;
+ const all=passed===ASSESS.length;
+ const c4=el('div',{class:'card'},el('h3',null,'Certificate of completion'),el('p',{class:'muted'},all?'You met the mastery mark on every objective.':`You have mastered ${passed} of ${ASSESS.length} objectives. Use the table above to retry any check. You can still print a progress record.`));
+ const d=new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+ const cert=el('div',{class:'cert',id:'cert'},el('h4',null,all?'Certificate of Completion':'Progress Record'),el('div',null,'This record shows that'),el('div',{class:'nm'},S.name||'The learner'),el('div',null,all?'completed the module':'has worked through the module'),el('div',{style:'font-size:22px;font-weight:700;margin:8px 0'},'How to Get an Instructional Design Internship'),el('div',null,`${passed} of ${ASSESS.length} objectives mastered · ${d}`));
+ c4.append(cert,el('div',{class:'navrow',style:'justify-content:flex-start'},el('button',{class:'btn',onclick:()=>window.print()},'Print or save as PDF')));
+ const rs=el('button',{class:'btn ghost small'},'Reset all progress on this device');let armed=false;
+ rs.addEventListener('click',()=>{if(!armed){armed=true;rs.textContent='Select again to erase scores, notes, and your name';return}try{localStorage.removeItem(KEY)}catch(e){}S=BLANK();go(0)});
+ box.append(c1,c2,c3,c4,el('div',{class:'card'},rs));
+}
+
+/* ---------- shell ---------- */
+function refreshNav(){const n=$('#navrow');if(!n)return;n.innerHTML='';const f=FLAT[S.cur];
+ const back=el('button',{class:'btn ghost',onclick:()=>go(S.cur-1)},'Back');back.style.visibility=S.cur>0?'visible':'hidden';n.append(back);
+ if(S.cur<FLAT.length-1){const need=f.s.type==='scene'||f.s.type==='assess';const nx=el('button',{class:'btn',onclick:()=>{S.done[f.s.id]=1;save();go(S.cur+1)}},'Continue');
+  if(need&&!finished){nx.disabled=true;n.append(el('span',{class:'navhint'},f.s.type==='scene'?'Finish the scene to continue, or use "Skip this scene".':'Press "Check my answers" to continue.'))}
+  n.append(nx)}
+ const pc=Math.round(Object.keys(S.done).length/FLAT.length*100);$('#barfill').style.width=pc+'%';$('#pct').textContent=pc+'%';$('#bar').setAttribute('aria-valuenow',pc)}
+function go(i,quiet){S.cur=Math.max(0,Math.min(FLAT.length-1,i));save();render(!quiet);if(!quiet)window.scrollTo(0,0)}
+function render(focus){
+ const f=FLAT[S.cur];const m=$('#main');m.innerHTML='';
+ finished=f.s.type==='assess'?!!S.scores[f.s.id]:f.s.type==='scene'?!!S.done[f.s.id]:false;
+ const h=el('h2',{class:'st',tabindex:'-1',id:'sttitle'},f.s.title);
+ m.append(el('div',{class:'crumb'},f.c.title+' · about '+f.c.time+' min · step '+(S.cur+1)+' of '+FLAT.length),h);
+ const al=alignStrip(f.s);if(al)m.append(al);
+ const t=f.s.type;
+ if(t==='scene')renderScene(f.s,m);else if(t==='guide')renderGuide(f.s,m);else if(t==='job')renderJob(f.s,m);else if(t==='assess')renderAssess(f.s,m);else if(t==='wrap')renderWrap(f.s,m);else if(t==='overview')renderOverview(f.s,m);else if(t==='path')renderPath(f.s,m);
+ m.append(el('div',{class:'navrow',id:'navrow'}));refreshNav();closeDrawer(true);
+ document.title=f.s.title+' | How to Get an Instructional Design Internship';
+ if(focus)h.focus({preventScroll:true});
+}
+function drawer(){const d=$('#drawer');d.innerHTML='';d.append(el('button',{class:'btn ghost small',onclick:closeDrawer},'Close'),el('h2',null,'Contents'),el('p',{class:'muted'},'Jump to any part. A check mark means you have completed it.'));
+ let last=-1;FLAT.forEach((f,i)=>{if(f.ci!==last){last=f.ci;d.append(el('h3',null,f.c.title))}d.append(el('button',{class:'it'+(i===S.cur?' cur':''),onclick:()=>go(i),'aria-current':i===S.cur?'step':'false'},(S.done[f.s.id]?'✓ Done: ':'')+f.s.title))})}
+function openDrawer(){drawer();const d=$('#drawer');d.classList.add('open');void d.offsetWidth;$('#menubtn').setAttribute('aria-expanded','true');setTimeout(()=>$('#drawer button').focus(),30)}
+function closeDrawer(quiet){const d=$('#drawer');if(!d.classList.contains('open'))return;d.classList.remove('open');$('#menubtn').setAttribute('aria-expanded','false');if(quiet!==true)$('#menubtn').focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+$('#menubtn').addEventListener('click',()=>$('#drawer').classList.contains('open')?closeDrawer():openDrawer());
+window.__app={get S(){return S},go,FLAT};
+if(S.cur>=FLAT.length)S.cur=0;
+render(false);
+</script>
+</body></html>
